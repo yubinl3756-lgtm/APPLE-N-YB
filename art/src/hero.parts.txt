@@ -58,8 +58,8 @@ V 8ea4cc
 nnmMMMMMMMW
 .nmMMMMnnnW
 ..nmMnhxxxn
-..nmnhsS#gS
-...nmsS#SSS
+..nmnhsS#SS
+...nmsSS#SS
 ...nnsSSSSs
 ....nntss..
 === mantle
