@@ -10,7 +10,7 @@
   === <부위이름>            그 아래 줄들이 부위 그림
 동작 파일 형식
   anim <동작이름> <초당 프레임>
-  frame                      새 프레임 시작
+  frame [ms]                 새 프레임 시작 (ms를 적으면 그 프레임만 그만큼 보여줌)
   <부위> <x> <y> [tone]      부위의 왼쪽 위를 (x, y)에 놓음. 적은 순서대로 겹쳐 그림
 같은 부위를 여러 동작에서 재사용하므로, 동작이 늘어나도 새로 그릴 부위만 추가하면 된다.
 외곽선은 조립이 끝난 뒤 바깥쪽에 1px 자동으로 그린다.
@@ -54,6 +54,7 @@ def parse_anim(path):
             cur = {'name': w[1], 'fps': float(w[2]), 'frames': []}; anims.append(cur)
         elif w[0] == 'frame':
             frame = []; cur['frames'].append(frame)
+            cur.setdefault('ms', []).append(int(w[1]) if len(w) > 1 else int(1000 / cur['fps']))
         else:
             frame.append((w[0], int(w[1]), int(w[2]), w[3] if len(w) > 3 else None))
     return anims
@@ -103,7 +104,7 @@ def build(here):
             # 동작별 움직이는 미리보기
             gif = [on_bg(im).resize((FRAME * SCALE, FRAME * SCALE), Image.NEAREST).convert('P', palette=Image.ADAPTIVE) for im in imgs]
             gif[0].save(os.path.join(out, f'{name}_{a["name"]}.gif'), save_all=True, append_images=gif[1:],
-                        duration=int(1000 / a['fps']), loop=0, disposal=2)
+                        duration=a['ms'], loop=0, disposal=2)
             rows.append(imgs)
         sheet.save(os.path.join(out, f'{name}.png'))
         overview.append(rows)
