@@ -12,8 +12,8 @@ art/src/<이름>.txt 파일을 읽어 PNG로 만든다.
 import sys, os, glob
 from PIL import Image
 
-FRAME = 64          # 한 프레임 크기 (액션 동작 여유 포함)
-SCALE = 8           # 미리보기 확대 배율
+FRAME = 32          # 한 프레임 크기 (액션 동작 여유 포함)
+SCALE = 12          # 미리보기 확대 배율
 OUTLINE_DARK = (22, 14, 28)
 
 def hexc(h):
