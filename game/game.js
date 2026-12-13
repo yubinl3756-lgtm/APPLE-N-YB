@@ -20,7 +20,7 @@ addEventListener('resize', resize); resize();
 // ───────── 입력
 const keys = {}, pressed = {};
 const KEYMAP = { KeyA: 'left', KeyD: 'right', KeyS: 'down', KeyW: 'jump', Space: 'dash',
-  KeyF: 'skill', KeyQ: 'swap', ShiftLeft: 'walk', ShiftRight: 'walk' };
+  KeyF: 'skill', KeyQ: 'swap', KeyR: 'restart', ShiftLeft: 'walk', ShiftRight: 'walk' };
 addEventListener('keydown', e => {
   const k = KEYMAP[e.code]; if (!k) return;
   e.preventDefault();
@@ -94,7 +94,8 @@ ground(126, 160, 13);
 ledge(134, 139, 10); ledge(146, 151, 10);
 ground(160, 190, 12);
 
-const LEFT_END = 2 * TILE, RIGHT_END = 186 * TILE;   // 스토리 진행 범위: 이 밖은 안개로 막힘
+const LEFT_END = 2 * TILE, RIGHT_END = 186 * TILE;
+const GOAL_X = 181 * TILE;   // 도착 지점 (빛기둥)   // 스토리 진행 범위: 이 밖은 안개로 막힘
 
 const solid = (tx, ty) => tx < 0 || tx >= COLS ? true : ty < 0 ? false : ty >= ROWS ? true : grid[ty][tx] === 1 || grid[ty][tx] === 3;
 const plat = (tx, ty) => tx >= 0 && tx < COLS && ty >= 0 && ty < ROWS && grid[ty][tx] === 2;
@@ -293,7 +294,7 @@ const P = { x: 6 * TILE, y: 13 * TILE, vx: 0, vy: 0, w: 10, h: 26, face: 1, onGr
   hp: 5, maxHp: 5, weapon: 'sword', state: 'move', anim: new Anim('hero'),
   coyote: 0, djUsed: false, airDashUsed: false, dashCD: 0, boltCD: 0, slashCD: 0, inv: 0, combo: 0, queued: false, hits: new Set(),
   landT: 0, fallV: 0, deadT: 0, stateT: 0 };
-const BOLT_CD = 0.45, SLASH_CD = 5;
+const BOLT_CD = 1.2, SLASH_CD = 5;
 const SWORD = { // 칼 판정: 몸 앞쪽 박스, 활성 프레임, 피해, 내딛는 속도
   attack1: { frames: [1, 2], box: [2, -30, 30, -2], dmg: 1, lunge: 150 },
   attack2: { frames: [1, 2], box: [0, -36, 28, 0], dmg: 1, lunge: 150 },
@@ -329,9 +330,11 @@ function updatePlayer(dt) {
     dust(P.x, P.y, P.face, 8);
   }
   // 평타 (좌클릭): 칼 한 번 베기 / 공중 베기. 스태프는 평타 없음
-  if (pressed.attack && P.weapon === 'sword' && free) {
-    if (P.onGround) { P.combo = 0; startAttack('attack1'); }
-    else startAttack('air_attack');
+  // 연타하면 1타 ↔ 2타가 계속 이어짐
+  if (pressed.attack && P.weapon === 'sword') {
+    if (P.state === 'attack' && P.combo === 0 && P.anim.frame >= 1) P.queued = true;
+    else if (free && P.onGround) { P.combo = 0; P.bidx = 0; startAttack('attack1'); }
+    else if (free) startAttack('air_attack');
   }
   // 스킬 (F, 우클릭): 칼 3연베기 (한 번 누르면 3타 자동) / 스태프 마력탄
   if (pressed.skill && P.onGround && P.weapon === 'sword' && P.slashCD <= 0 && (free || P.state === 'attack' || P.state === 'swap')) {
@@ -372,6 +375,7 @@ function updatePlayer(dt) {
       if (P.state === 'airattack' && P.onGround) { setState('move'); break; }
       if (P.anim.done) {
         if (P.combo >= 1 && P.combo < 3) { P.combo++; if (ax) P.face = ax; startAttack('attack' + P.combo); }
+        else if (P.combo === 0 && P.queued) { P.bidx ^= 1; if (ax) P.face = ax; startAttack(P.bidx ? 'attack2' : 'attack1'); }
         else setState('move');
       }
       break;
@@ -425,7 +429,7 @@ function swordHit(s) {
   for (const g of ghouls) {
     if (g.dead || P.hits.has(g)) continue;
     if (overlap(box, bodyBox(g))) {
-      P.hits.add(g); hurtGhoul(g, s.dmg, P.face, 130);
+      P.hits.add(g); hurtGhoul(g, s.dmg + (P.combo >= 1 ? 1 : 0), P.face, 130);   // 3연베기(스킬)는 한 대마다 +1
       hitstop = 0.06; shake = 3;
       spark(g.x - P.face * 2, g.y - 16, 9, '#ffffff', 140, 0.18);
       if (P.state === 'airattack') P.vy = Math.min(P.vy, -60);   // 공중에서 맞히면 살짝 뜸
@@ -441,7 +445,9 @@ function hurtPlayer(dir) {
   if (P.hp <= 0) { setState('dead', 'death'); P.deadT = 0; }
   else setState('hurt', 'hurt');
 }
+let reached = false, reachT = 0;
 function respawn() {
+  reached = false;
   Object.assign(P, { x: 6 * TILE, y: 13 * TILE, vx: 0, vy: 0, hp: P.maxHp, face: 1, inv: 1, deadT: 0 });
   setState('move', 'idle', true);
   spawnGhouls();
@@ -449,12 +455,12 @@ function respawn() {
 
 // ───────── 구울
 const ghouls = [];
-const GHOUL_SPOTS = [33, 48, 66, 74, 85, 102, 111, 128, 137, 148, 152, 170];
+const GHOUL_SPOTS = [33, 48, 50, 66, 74, 76, 85, 87, 102, 111, 112, 128, 130, 132, 137, 148, 150, 152, 154, 168, 170, 173];   // 붙어 있는 곳은 떼로 몰려옴
 function spawnGhouls() {
   ghouls.length = 0;
   for (const tx of GHOUL_SPOTS) {
     const g = { x: tx * TILE + 8, y: 0, vx: 0, vy: 0, w: 12, h: 24, face: -1, hp: 4, anim: new Anim('ghoul'),
-      state: 'idle', t: 0, cd: 0.5 + Math.random(), dead: false, gone: 0, hitDone: false };
+      state: 'idle', t: 0, cd: 0.5 + Math.random(), spd: 34 + Math.random() * 12, dead: false, gone: 0, hitDone: false };
     // 위에서 떨어뜨려 땅/발판 위에 세움
     let ty = 0; while (ty < ROWS && !solid(tx, ty) && !plat(tx, ty)) ty++;
     g.y = ty * TILE; g.anim.play('idle'); ghouls.push(g);
@@ -476,7 +482,7 @@ function updateGhoul(g, dt) {
         // 낭떠러지 앞에서는 멈춤
         const ahead = Math.floor((g.x + g.face * 10) / TILE), below = Math.floor((g.y + 2) / TILE);
         const edge = !solid(ahead, below) && !plat(ahead, below);
-        g.vx = Math.abs(dx) > 24 && !edge ? g.face * 30 : 0;
+        g.vx = Math.abs(dx) > 18 && !edge ? g.face * g.spd : 0;
       } else g.vx *= 0.8;
       g.state = Math.abs(g.vx) > 4 ? 'walk' : 'idle'; g.anim.play(g.state);
       break;
@@ -493,6 +499,8 @@ function updateGhoul(g, dt) {
     case 'hurt': g.vx *= 0.85; if (g.anim.done) { g.state = 'idle'; g.cd = Math.max(g.cd, 0.4); } break;
     case 'death': g.vx *= 0.9; if (g.anim.done) g.gone += dt; break;
   }
+  // 몸에 닿아도 피해
+  if (!g.dead && P.state !== 'dash' && overlap(bodyBox(g), bodyBox(P))) hurtPlayer(Math.sign(P.x - g.x) || 1);
   g.vy = Math.min(g.vy + G * dt, 420);
   moveBody(g, dt);
   g.anim.update(dt);
@@ -630,7 +638,9 @@ let last = performance.now(), clock = 0;
 function frame(now) {
   let dt = Math.min(0.05, (now - last) / 1000); last = now; clock += dt;
   if (hitstop > 0) { hitstop -= dt; dt = 0; }
+  if (reached) { reachT += dt; for (const k in keys) if (k !== 'restart') keys[k] = false; if (pressed.restart) respawn(); }
   if (dt > 0) {
+    if (!reached && P.state !== 'dead' && P.x > GOAL_X - 4) { reached = true; reachT = 0; }
     updatePlayer(dt);
     for (const g of ghouls) updateGhoul(g, dt);
     for (let i = ghouls.length - 1; i >= 0; i--) if (ghouls[i].gone > 1.2) ghouls.splice(i, 1);
@@ -647,6 +657,7 @@ function frame(now) {
   for (const g of ghouls) g.anim.draw(g.x - cam.x, g.y - cam.y, g.face < 0, g.dead && g.gone > 0 ? Math.max(0, 1 - g.gone / 1.2) : 1);
   if (!(P.inv > 0 && P.state !== 'hurt' && P.state !== 'dead' && Math.floor(clock * 16) % 2)) P.anim.draw(P.x - cam.x, P.y - cam.y, P.face < 0);
   for (const b of bolts) b.anim.draw(b.x - cam.x + 2 * b.face, b.y - cam.y + 24, b.face < 0);
+  drawGoal(clock);
   drawFX(dt);
   drawAsh(clock);
   drawEndFog();
@@ -654,7 +665,26 @@ function frame(now) {
   drawVignette();
   drawUI();
   if (P.state === 'dead' && P.deadT > 1.2) { ctx.fillStyle = `rgba(6,5,10,${Math.min(1, (P.deadT - 1.2))})`; ctx.fillRect(0, 0, W, H); }
+  if (reached) {
+    ctx.fillStyle = `rgba(6,5,10,${Math.min(0.75, reachT)})`; ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = Math.min(1, reachT); ctx.textAlign = 'center'; ctx.fillStyle = '#e8e2f0';
+    ctx.font = 'bold 20px serif'; ctx.fillText('도착', W / 2, H / 2 - 6);
+    ctx.font = '10px sans-serif'; ctx.fillStyle = '#9a93a8'; ctx.fillText('R 키를 누르면 처음부터', W / 2, H / 2 + 14);
+    ctx.globalAlpha = 1; ctx.textAlign = 'left';
+  }
   requestAnimationFrame(frame);
+}
+function drawGoal(t) {   // 도착 지점: 위로 흐르는 옅은 빛기둥
+  const gx = Math.round(GOAL_X - cam.x), gy = Math.round(groundTop(Math.floor(GOAL_X / TILE)) - cam.y);
+  if (gx < -40 || gx > W + 40) return;
+  const g = ctx.createLinearGradient(0, gy - 120, 0, gy);
+  g.addColorStop(0, 'rgba(220,214,240,0)'); g.addColorStop(1, 'rgba(220,214,240,0.35)');
+  ctx.fillStyle = g; ctx.fillRect(gx - 7, gy - 120, 14, 120);
+  ctx.fillStyle = 'rgba(240,236,255,0.5)'; ctx.fillRect(gx - 2, gy - 90, 4, 90);
+  for (let i = 0; i < 10; i++) {
+    const y = gy - ((t * 30 + i * 13) % 110), x = gx + Math.sin(t * 2 + i) * 6;
+    ctx.fillStyle = 'rgba(240,236,255,0.8)'; ctx.fillRect(Math.round(x), Math.round(y), 1, 1);
+  }
 }
 let loaded = 0; const total = Object.keys(IMG).length;
 for (const k in IMG) IMG[k].onload = () => { if (++loaded === total) requestAnimationFrame(t => { last = t; frame(t); }); };
