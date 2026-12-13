@@ -1,0 +1,14 @@
+; 마력탄: 날아가는 중(반복) / 맞았을 때 흩어짐
+anim fly 12
+frame 80
+bolt1 16 22
+frame 80
+bolt2 16 22
+frame 80
+bolt3 16 22
+
+anim pop 12
+frame 60
+pop1 20 21
+frame 80
+pop2 19 20

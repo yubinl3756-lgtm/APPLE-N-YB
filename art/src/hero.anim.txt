@@ -390,3 +390,274 @@ torso 20 27
 mantle 18 27
 head 16 18
 arm_down 25 30
+
+anim swap_to_staff 12
+frame 90
+cape 18 27
+arm_back 20 31 back
+leg_stand 21 35 back
+leg_stand 23 35
+torso 20 27
+mantle 18 27
+head 16 18
+sword_se 28 33
+arm_low 25 30
+frame 60
+cape 18 27
+arm_back 20 31 back
+leg_stand 21 35 back
+leg_stand 23 35
+torso 20 27
+mantle 18 27
+head 16 18
+sword_n 24 12 magic
+arm_up 24 20
+swap_burst 21 15
+frame 60
+cape 18 27
+arm_back 20 31 back
+leg_stand 21 35 back
+leg_stand 23 35
+torso 20 27
+mantle 18 27
+head 16 18
+staff_v 27 17 magic
+arm_fwd 25 30
+swap_burst 25 13
+swap_spark 18 20
+swap_spark 34 24
+frame 90
+cape 18 27
+arm_back 20 31 back
+leg_stand 21 35 back
+leg_stand 23 35
+torso 20 27
+mantle 18 27
+head 16 18
+staff_v 27 17
+arm_fwd 25 30
+swap_spark 27 12
+frame 150
+cape2 18 29
+arm_back 20 32 back
+leg_stand 21 35 back
+leg_stand 23 35
+torso 20 28
+mantle 18 28
+head 16 19
+staff_v 27 18
+arm_fwd 25 31
+
+anim swap_to_sword 12
+frame 90
+cape 18 27
+arm_back 20 31 back
+leg_stand 21 35 back
+leg_stand 23 35
+torso 20 27
+mantle 18 27
+head 16 18
+staff_v 27 17
+arm_fwd 25 30
+frame 60
+cape 18 27
+arm_back 20 31 back
+leg_stand 21 35 back
+leg_stand 23 35
+torso 20 27
+mantle 18 27
+head 16 18
+staff_v 27 17 magic
+arm_fwd 25 30
+swap_burst 25 13
+frame 60
+cape 18 27
+arm_back 20 31 back
+leg_stand 21 35 back
+leg_stand 23 35
+torso 20 27
+mantle 18 27
+head 16 18
+sword_se 28 33
+arm_low 25 30
+swap_burst 26 30
+swap_spark 33 38
+swap_spark 20 26
+frame 150
+cape2 18 29
+arm_back 20 32 back
+leg_stand 21 35 back
+leg_stand 23 35
+torso 20 28
+mantle 18 28
+head 16 19
+sword_se 28 34
+arm_low 25 31
+
+anim staff_bolt 12
+frame 90
+cape 18 28
+arm_back 20 32 back
+leg_stand 21 35 back
+leg_fwd 22 35
+torso 20 28
+mantle 18 28
+head 16 19
+staff_v 26 17
+arm_fwd 24 30
+charge 26 15
+frame 50
+cape2 20 28
+arm_back 22 31 back
+leg_stand 21 35 back
+leg_fwd 22 35
+torso 22 27
+mantle 20 27
+head 18 18
+staff_e 23 30
+arm_extend 27 31
+muzzle 43 28
+frame 80
+cape2 19 28
+arm_back 21 31 back
+leg_stand 21 35 back
+leg_fwd 22 35
+torso 21 27
+mantle 19 27
+head 17 18
+staff_e 22 30
+arm_extend 26 31
+charge 42 29
+frame 120
+cape 18 28
+arm_back 20 32 back
+leg_stand 21 35 back
+leg_stand 23 35
+torso 20 28
+mantle 18 28
+head 16 19
+staff_v 27 18
+arm_fwd 25 31
+
+anim air_attack 12
+frame 80
+cape_up 13 17
+arm_back 20 31 back
+leg_tuck 18 34 back
+leg_pass 22 33
+torso 20 27
+mantle_fly2 11 27
+sword_nw 11 12
+arm_raise 21 22
+head 16 18
+frame 40
+cape_run 4 26
+arm_back 20 31 back
+leg_tuck 18 34 back
+leg_pass 22 33
+torso 20 27
+mantle_fly1 11 27
+head 16 18
+smear1 15 13
+sword_e 29 30
+arm_extend 25 31
+frame 80
+cape_run2 4 25
+arm_back 20 31 back
+leg_tuck 18 34 back
+leg_pass 22 33
+torso 20 27
+mantle_fly2 11 27
+head 16 18
+smear1f 32 13
+sword_se 28 33
+arm_low 25 30
+frame 100
+cape_up 13 17
+arm_back 20 31 back
+leg_tuck 18 34 back
+leg_pass 22 33
+torso 20 27
+mantle_fly2 11 27
+head 16 18
+sword_se 28 33
+arm_low 25 30
+
+anim walk 8
+frame 130
+cape 16 27
+arm_back 20 31 back
+leg_stand 19 35 back
+leg_fwd 21 35
+torso 20 27
+mantle 18 27
+head 16 18
+arm_bk 21 30
+frame 130
+cape2 16 27
+arm_back 20 30 back
+leg_pass 20 35 back
+leg_stand 21 35
+torso 20 26
+mantle_sway 17 27
+head 16 17
+arm_down 25 29
+frame 130
+cape 16 27
+arm_back 20 31 back
+leg_fwd 21 35 back
+leg_stand 19 35
+torso 20 27
+mantle 18 27
+head 16 18
+arm_fwd 25 30
+frame 130
+cape2 16 27
+arm_back 20 30 back
+leg_stand 21 35 back
+leg_pass 20 35
+torso 20 26
+mantle_sway 17 27
+head 16 17
+arm_down 25 29
+
+anim dash 12
+frame 50
+cape2 18 30
+arm_back 21 32 back
+leg_tuck 19 37 back
+leg_fwd 23 35
+torso_lean 19 30
+mantle_lean 19 30
+head 18 21
+arm_bk 20 32
+frame 70
+cape_run 3 27
+arm_back 21 30 back
+leg_back 16 35 back
+leg_tuck 22 33
+torso_lean 20 29
+mantle_fly1 15 29
+head 19 20
+arm_bk 21 31
+dash_lines -8 26
+frame 70
+cape_run2 3 26
+arm_back 21 30 back
+leg_back 16 35 back
+leg_tuck 22 33
+torso_lean 20 29
+mantle_fly2 15 29
+head 19 20
+arm_bk 21 31
+dash_lines2 -8 26
+frame 100
+cape2 17 28
+arm_back 19 31 back
+leg_stand 18 35 back
+leg_fwd 23 35
+torso 20 28
+mantle_sway 17 28
+head 15 19
+arm_fwd 24 30
+dust 26 44

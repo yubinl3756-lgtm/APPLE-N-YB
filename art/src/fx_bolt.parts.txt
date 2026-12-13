@@ -1,0 +1,37 @@
+; 스태프 마력탄 (약한 푸른 투사체). 오른쪽으로 날아감
+K e0f2ff
+D 9ccfff
+C 5f9ee8
+c 3a64c0
+=== bolt1
+..........CDD..
+.....c.cCDKKD..
+c.c.cCCDDKKKKD.
+.....c.cCDKKD..
+..........CDD..
+=== bolt2
+...........CD..
+....c.c.CDDKKD.
+.c.c.cCCDDKKKKD
+....c.c.CDDKKD.
+...........CD..
+=== bolt3
+..........DD...
+.....c.cCDKKD..
+c.c.cCCDDKKKKD.
+.....c.cCDKKDD.
+.........CD....
+=== pop1
+.D.C.D.
+..DKD..
+CDKKKDC
+..DKD..
+.D.C.D.
+=== pop2
+D..C..D
+.......
+...K...
+C.D.D.C
+...K...
+.......
+D..C..D
