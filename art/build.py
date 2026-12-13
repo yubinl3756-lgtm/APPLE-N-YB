@@ -18,7 +18,8 @@
 import os, glob
 from PIL import Image
 
-FRAME = 48
+FRAME = 64
+OX, OY = 8, 16      # 동작 파일 좌표(48×48 기준)를 64×64 프레임 안으로 옮기는 값. 큰 이펙트가 잘리지 않게 여백을 둔다
 SCALE = 10
 OUTLINE = (26, 20, 38, 255)   # 아주 까만색 대신 짙은 남색
 BG = (38, 33, 46, 255)
@@ -67,7 +68,7 @@ def compose(frame, pal, tones, parts, where):
                 if ch == '.': continue
                 ch = tmap.get(ch, ch)
                 if ch not in pal: raise SystemExit(f'{where}: 팔레트에 없는 글자 {ch!r} (부위 {name})')
-                X, Y = x0 + x, y0 + y
+                X, Y = x0 + x + OX, y0 + y + OY
                 if 0 <= X < FRAME and 0 <= Y < FRAME: px[X, Y] = pal[ch]
     return outline(im)
 
