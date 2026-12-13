@@ -18,7 +18,7 @@
 import os, glob
 from PIL import Image
 
-FRAME = 40
+FRAME = 48
 SCALE = 10
 OUTLINE = (26, 20, 38, 255)   # 아주 까만색 대신 짙은 남색
 BG = (38, 33, 46, 255)

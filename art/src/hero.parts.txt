@@ -1,205 +1,217 @@
-; 남주 부위 — 오른쪽을 보는 옆모습. 프레임 40×40, 발끝 y=38
-; 망토형 후드 (색은 이 다섯 줄만 바꾸면 전체가 바뀜)
+; 남주 부위 — 오른쪽을 보는 옆모습. 프레임 48×48, 발끝 y=46
+; 검은 망토형 후드 (색은 이 다섯 줄만 바꾸면 전체가 바뀜)
 M 2e2b33
 m 1f1d24
 n 17151b
 W 4a4652
 w 726c7c
 ; 앞머리
-H 2b2438
 h 4a3f62
-; 피부, 눈
+; 피부 / 후드 그림자 속 얼굴, 눈빛
 S f6d2b4
 s dca488
 t a8705e
-# 1a1426
-; 후드 그림자 속 얼굴, 눈빛
 x 5a3e36
 g d8c8b0
-; 망토 안 옷 (짙은 회색 튜닉)
-C 3c3a42
-c 2a2830
-d 1c1a20
-k 56535e
-K 7a7684
-I c8c0b0
-i 8e887e
-B 4e3426
+; 모험가 옷: 리넨 셔츠
+T b8ad94
+q 8a8070
+k d8cfb8
+; 가죽 조끼
+L 6a4630
+y 4a301f
+Y 8a6040
+; 벨트, 버클, 주머니
+B 3a2418
 b c8a050
-; 바지, 부츠
-P 34304a
-p 22202f
-z 16141f
-O 7a4e34
-o 4e3022
-u a26c48
-@tone back P>p p>z O>o u>o o>z C>c k>c K>c c>d S>s s>t
+U 5a3c26
+; 가죽 팔보호대
+R 4e3424
+r 342218
+; 바지
+J 4a4038
+j 342c26
+l 625648
+z 221c18
+; 가죽 부츠
+F 5c3a24
+f 3e2618
+E 7a5232
+G 241610
+; 뒤쪽 팔다리는 한 단계 어둡게
+@tone back J>j j>z l>j F>f E>F S>s s>t T>q k>q R>r
 === head
-....nmMW..
-..nmMMMWw.
-.nmMMMMMWw
-nnmMMMMMWw
-.nmMMMnnnW
-..nmMnxgxS
-...nmsSSSs
-....ntss..
+....nmMMW..
+..nnmMMMMWw
+.nmMMMMMMMW
+nnmMMMMMMMW
+.nmMMMMnnnW
+..nmMnhxxnn
+..nmnhxgxxS
+...nmsSSSSS
+...nnsSSSSs
+....nntss..
+=== mantle
+nmMMWw.
+nmMMMWw
+.nmMMWw
+.nmMMW.
+..nmW..
+...n...
 === torso
-cCCkK
-cCIkK
-cCikK
-dBbBk
-cCCkK
-dCCkK
-dcCck
+qTkTk..
+yLLTLY.
+yLLTTLY
+yLLLTLY
+yLLLTLY
+BBbBUUB
+jJJJJJl
+jJJJJJl
+=== cape
+..nmMW..
+.nmMMW..
+.nmMMMW.
+nmMMMMW.
+nmMMMMW.
+nmmMMMMW
+nmMmMMMW
+nmMmMMMW
+nmMmMMW.
+nm.mMMW.
+nm.mMMW.
+n..mMW..
+n..mMW..
+n...mW..
+n....W..
+=== cape2
+..nmMW..
+.nmMMW..
+.nmMMMW.
+nmMMMMW.
+nmMMMMW.
+nmmMMMMW
+nmMmMMMW
+nmMmMMW.
+.nmmMMW.
+.n.mMMW.
+.n.mMW..
+.n.mMW..
+..n.mW..
+..n.mW..
+...n.W..
+=== cape_run
+..........nmMMW
+.......nnnmMMMW
+....nnnmMMMMMW.
+..nnmmMMMMW....
+nnmMMW.mW......
+nmW............
+n..............
+=== cape_run2
+...........nmMW
+......nnnnmMMMW
+..nnnnmMMMMMW..
+nnnmMMMMW......
+nmMW...........
+=== cape_up
+n.......
+nm......
+.nm.....
+.nmM....
+..nmM...
+..nmMW..
+...nmMW.
+...nmMW.
+....mMW.
 === arm_down
-kK
-CK
-CK
-cK
-CK
-cK
-SS
-st
+TTk
+qTk
+qTk
+RRr
+RRr
+SSs
+st.
 === arm_fwd
-kK...
-CKk..
-.cKK.
-..cSS
+TTk..
+qTRRr
+..RRr
+...SS
 ...st
 === arm_bk
-..kK
-.kKc
-kKc.
+..Tk
+.RRq
+RRr.
 Ss..
-s...
 === arm_upback
 SS..
-ts..
-.Kk.
-.KC.
-..Kk
-..KC
+st..
+.RR.
+.TTk
+..TT
 === arm_back
-cC
-cC
-cC
-cC
-cC
-ss
+TTk
+qTk
+RRr
+RRr
+.Ss
 === leg_stand
-PP.
-PP.
-Pp.
-Pp.
-PP.
-Pp.
-Pp.
-Pp.
-OO.
-Ou.
-OOO
+JJJj.
+JJJj.
+JJlj.
+JJJj.
+JJJj.
+JJlj.
+JJJj.
+FFFf.
+FEFf.
+FFFf.
+FFFFf
+GGGGG
 === leg_fwd
-PP.....
-PPp....
-.PPp...
-..PPp..
-...PPp.
-....PP.
-....Pp.
-....Pp.
-....OO.
-....OuO
-....OOO
+JJJj...
+JJJJj..
+.JJJJj.
+..JJJj.
+...JJj.
+...JJj.
+...FFf.
+...FEf.
+...FFf.
+...FFf.
+...FFFF
+...GGGG
 === leg_back
-....PP
-...PPp
-...PPp
-..PPp.
-..PPp.
-.PPp..
-.PPp..
-PPp...
-OO....
-Oo....
-o.....
+...JJJj
+...JJJj
+..JJJj.
+..JJJj.
+.JJJj..
+.FFf...
+FEFf...
+FFf....
+FFf....
+FFF....
+GG.....
+G......
 === leg_tuck
-PPPPp.
-.PPPPp
-....Pp
-....Pp
-....OO
-....Ou
-....OOO
+JJJJJj..
+.JJJJJj.
+....FFf.
+....FEf.
+....FFf.
+....FFf.
+....FFFF
+....GGGG
 === leg_pass
-PP.
-PPp
-.Pp
-.Pp
-.PP
-.Pp
-.Pp
-PP.
-OO.
-Ou.
-OOO
-=== mantle
-mMMMWw
-nmMMWw
-nmMMWw
-.nmMW.
-.nmM..
-..n...
-=== cape
-..nmMW
-.nmMMW
-.nmMMW
-nmMMMW
-nmMMMW
-nmMMMMW
-nmmMMMW
-nmmMMMW
-nmMmMMW
-nmMmMMW
-nm.mMMW
-nm.mMMW
-n..mMW.
-n...mW.
-n....W.
-=== cape2
-..nmMW
-.nmMMW
-.nmMMW
-nmMMMW
-nmMMMW
-nmMMMMW
-nmmMMMW
-nmmMMMW
-nmMmMMW
-nmMmMW.
-nm.mMW.
-.n.mMW.
-.n.mMW.
-.n..mW.
-..n..W.
-=== cape_run
-.........nmMMW
-......nnnmMMMW
-...nnnmMMMMMW.
-.nnmmMMMMW....
-nmmMW.mW......
-n.mW..........
-=== cape_run2
-..........nmMW
-....nnnnnmMMMW
-.nnnmmMMMMMW..
-nnmMMMW.......
-.nmW..........
-=== cape_up
-n......
-nm.....
-.nm....
-.nmM...
-..nmM..
-..nmMW.
-..nmMW.
-...mMW.
+JJJj.
+.JJJj
+.JJJj
+.JJJj
+.JJj.
+JJJj.
+FFFf.
+FEFf.
+FFFf.
+FFf..
+FFFF.
+GGGG.

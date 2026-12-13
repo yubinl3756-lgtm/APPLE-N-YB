@@ -1,78 +1,77 @@
-; 남주 동작. 부위를 그릴 순서대로 적는다 (뒤 → 앞). 프레임 40×40, 발끝 y=38
+; 남주 동작. 부위를 그릴 순서대로 적는다 (뒤 → 앞). 프레임 48×48, 발끝 y=46
 
 anim idle 3
 frame
-cape 13 21
-arm_back 15 22 back
-leg_stand 17 28 back
-leg_stand 19 28
-torso 17 22
-mantle 16 21
-head 15 13
-arm_down 21 22
+cape 16 27
+arm_back 20 31 back
+leg_stand 20 35 back
+leg_stand 22 35
+torso 20 27
+mantle 18 27
+head 16 18
+arm_down 25 30
 frame
-cape2 13 22
-arm_back 15 22 back
-leg_stand 17 28 back
-leg_stand 19 28
-torso 17 22
-mantle 16 22
-head 15 14
-arm_down 21 22
+cape2 16 28
+arm_back 20 31 back
+leg_stand 20 35 back
+leg_stand 22 35
+torso 20 27
+mantle 18 28
+head 16 19
+arm_down 25 30
 
 anim run 10
 frame
-cape_run 5 21
-leg_back 13 28
-leg_fwd 18 28 back
-torso 17 22
-mantle 16 21
-head 16 13
-arm_fwd 20 23
+cape_run 4 27
+leg_back 17 35
+leg_fwd 20 35 back
+torso 20 27
+mantle 18 27
+head 17 18
+arm_fwd 25 30
 frame
-cape_run2 5 20
-leg_tuck 17 26 back
-leg_pass 17 28
-torso 17 21
-mantle 16 20
-head 16 12
-arm_down 21 21
+cape_run2 4 26
+leg_tuck 19 33 back
+leg_pass 21 35
+torso 20 26
+mantle 18 26
+head 17 17
+arm_down 25 29
 frame
-cape_run 5 21
-leg_back 13 28 back
-leg_fwd 18 28
-torso 17 22
-mantle 16 21
-head 16 13
-arm_bk 14 23
+cape_run 4 27
+leg_back 17 35 back
+leg_fwd 20 35
+torso 20 27
+mantle 18 27
+head 17 18
+arm_bk 19 30
 frame
-cape_run2 5 20
-leg_pass 17 28 back
-leg_tuck 17 26
-torso 17 21
-mantle 16 20
-head 16 12
-arm_down 21 21
+cape_run2 4 26
+leg_pass 21 35 back
+leg_tuck 19 33
+torso 20 26
+mantle 18 26
+head 17 17
+arm_down 25 29
 
 anim jump 1
 frame
-cape 13 21
-arm_back 15 22 back
-leg_tuck 16 28 back
-leg_tuck 18 28
-torso 17 22
-mantle 16 21
-head 15 13
-arm_fwd 20 23
+cape 16 27
+arm_back 20 31 back
+leg_tuck 18 35 back
+leg_tuck 21 35
+torso 20 27
+mantle 18 27
+head 16 18
+arm_fwd 25 30
 
 anim fall 1
 frame
-cape_up 11 14
-arm_upback 14 16 back
-arm_back 15 22 back
-leg_pass 16 28 back
-leg_pass 19 28
-torso 17 22
-mantle 16 21
-head 15 13
-arm_down 21 22
+cape_up 13 17
+arm_upback 16 23 back
+leg_pass 19 35 back
+leg_pass 22 35
+torso 20 27
+mantle 18 27
+head 16 18
+arm_down 25 30
