@@ -75,3 +75,102 @@ torso 20 27
 mantle 18 27
 head 16 18
 arm_down 25 30
+
+anim attack1 12
+frame
+cape 16 27
+arm_back 20 31 back
+leg_stand 20 35 back
+leg_stand 22 35
+torso 20 27
+mantle 18 27
+sword_nw 11 12
+arm_raise 21 22
+head 16 18
+frame
+cape2 17 28
+arm_back 21 31 back
+leg_stand 19 35 back
+leg_fwd 21 35
+torso 21 27
+mantle 19 27
+head 17 18
+smear1 17 15
+sword_e 30 30
+arm_extend 26 31
+frame
+cape2 17 28
+arm_back 21 31 back
+leg_stand 19 35 back
+leg_fwd 21 35
+torso 21 27
+mantle 19 27
+head 17 18
+sword_se 29 33
+arm_low 26 30
+
+anim attack2 12
+frame
+cape2 17 28
+arm_back 21 31 back
+leg_stand 19 35 back
+leg_fwd 21 35
+torso 21 27
+mantle 19 27
+head 17 18
+sword_sw 10 34
+arm_low_back 20 31
+frame
+cape 18 26
+arm_back 22 30 back
+leg_stand 19 35 back
+leg_fwd 21 35
+torso 22 26
+mantle 20 26
+head 18 17
+smear2 29 17
+sword_ne 30 13
+arm_high_fwd 27 23
+frame
+cape 18 26
+arm_back 22 30 back
+leg_stand 19 35 back
+leg_fwd 21 35
+torso 22 26
+mantle 20 26
+sword_n 25 9
+arm_up 26 19
+head 18 17
+
+anim attack3 12
+frame
+cape 16 27
+arm_back 20 31 back
+leg_stand 20 35 back
+leg_stand 22 35
+torso 20 27
+mantle 18 27
+sword_nw 14 10
+arm_up 24 20
+head 16 18
+frame
+cape_run 7 28
+arm_back 23 32 back
+leg_back 17 35 back
+leg_fwd 22 35
+torso 23 28
+mantle 21 28
+head 19 19
+smear3 22 13
+sword_se 31 34
+arm_low 28 31
+frame
+cape_run 7 28
+arm_back 23 32 back
+leg_back 17 35 back
+leg_fwd 22 35
+torso 23 28
+mantle 21 28
+head 19 19
+sword_se 31 34
+arm_low 28 31
