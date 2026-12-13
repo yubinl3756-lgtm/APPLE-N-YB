@@ -559,3 +559,50 @@ Q.Q.....V..
 VQZQV......
 ..Q........
 ..V........
+=== torso_lean
+....qTkT.
+...yLLTkY
+...yLLTLY
+..yLLLTLY
+..yLLLTY.
+..BBbBUUB
+..jJJJJJl
+..jJJJJJl
+=== mantle_fly1
+........nmMMWw
+.....nnnmMMMWw
+..nnnmmMMMMWw.
+nnmmMMW.nmMW..
+nmW.....n.....
+n.............
+=== mantle_fly2
+.........nmMWw
+......nnnmMMWw
+...nnnmMMMMWw.
+.nnmMMMMW.....
+nmMW.nW.......
+n.............
+=== mantle_sway
+..nmMMWw
+.nmMMMWw
+nnmMMMWw
+n.nmMMW.
+...nmW..
+....n...
+=== mantle_lean
+...nmMWw
+..nmMMWw
+.nmMMMW.
+.nmMMW..
+nmMW....
+.n......
+=== spin_trail
+........QQQQQZZ........
+.....QQQVQQQQQQZZZ.....
+....QQVVV.....QQQZZ....
+...Q.V...........QQZ...
+..Q.V.............QQZ..
+.Q.V...............QQZ.
+Q.V.................QZZ
+.V...................QZ
+Q....................QZ

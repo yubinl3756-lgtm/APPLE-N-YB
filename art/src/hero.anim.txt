@@ -16,7 +16,7 @@ arm_back 20 31 back
 leg_stand 20 35 back
 leg_stand 22 35
 torso 20 27
-mantle 18 28
+mantle_sway 17 28
 head 16 19
 arm_down 25 30
 
@@ -26,7 +26,7 @@ cape_run 4 27
 leg_back 17 35
 leg_fwd 20 35 back
 torso 20 27
-mantle 18 27
+mantle_fly1 11 27
 head 17 18
 arm_fwd 25 30
 frame
@@ -34,7 +34,7 @@ cape_run2 4 26
 leg_tuck 19 33 back
 leg_pass 21 35
 torso 20 26
-mantle 18 26
+mantle_fly2 11 26
 head 17 17
 arm_down 25 29
 frame
@@ -42,7 +42,7 @@ cape_run 4 27
 leg_back 17 35 back
 leg_fwd 20 35
 torso 20 27
-mantle 18 27
+mantle_fly1 11 27
 head 17 18
 arm_bk 19 30
 frame
@@ -50,20 +50,9 @@ cape_run2 4 26
 leg_pass 21 35 back
 leg_tuck 19 33
 torso 20 26
-mantle 18 26
+mantle_fly2 11 26
 head 17 17
 arm_down 25 29
-
-anim jump 1
-frame
-cape 16 27
-arm_back 20 31 back
-leg_tuck 18 35 back
-leg_tuck 21 35
-torso 20 27
-mantle 18 27
-head 16 18
-arm_fwd 25 30
 
 anim fall 1
 frame
@@ -72,138 +61,207 @@ arm_upback 16 23 back
 leg_pass 19 35 back
 leg_pass 22 35
 torso 20 27
-mantle 18 27
+mantle_fly2 11 26
 head 16 18
 arm_down 25 30
 
 anim attack1 12
-frame 110
-cape 14 28
-arm_back 18 32 back
-leg_stand 19 35 back
-leg_fwd 21 35
-torso 18 28
-mantle 16 28
-sword_nw 9 13
-arm_raise 19 23
-head 13 19
+frame 100
+cape 18 28
+arm_back 21 31 back
+leg_stand 21 35 back
+leg_fwd 22 35
+torso_lean 19 29
+mantle_lean 20 29
+sword_nw 11 12
+arm_raise 21 22
+head 20 21
 frame 45
-cape_run 7 28
-arm_back 23 32 back
-leg_back 16 35 back
+cape_run 10 28
+arm_back 25 31 back
+leg_back 18 35 back
 leg_fwd 23 35
-torso 23 28
-mantle 21 28
-head 21 20
+torso_lean 23 29
+mantle_fly1 18 29
+head 24 21
 smear1 15 13
-sword_e 32 31
-arm_extend 28 32
+sword_e 33 30
+arm_extend 29 31
 frame 90
-cape_run2 7 27
-arm_back 23 32 back
-leg_back 16 35 back
+cape_run2 10 27
+arm_back 25 31 back
+leg_back 18 35 back
 leg_fwd 23 35
-torso 23 28
-mantle 21 28
-head 21 20
+torso_lean 23 29
+mantle_fly2 18 29
+head 24 21
 smear1f 32 13
-sword_se 31 34
-arm_low 28 31
-frame 130
-cape2 18 29
-arm_back 22 32 back
-leg_back 16 35 back
+sword_se 32 33
+arm_low 29 30
+frame 120
+cape2 21 29
+arm_back 24 31 back
+leg_back 18 35 back
 leg_fwd 23 35
-torso 22 28
-mantle 20 28
-head 19 19
-sword_se 30 34
-arm_low 27 31
+torso_lean 22 29
+mantle_lean 23 29
+head 23 21
+sword_se 31 33
+arm_low 28 30
 
 anim attack2 12
 frame 90
-cape2 17 30
-arm_back 21 33 back
-leg_tuck 17 37 back
-leg_fwd 22 35
-torso 21 29
-mantle 19 29
-head 18 20
-sword_sw 10 36
-arm_low_back 20 33
+cape2 20 30
+arm_back 23 32 back
+leg_tuck 19 37 back
+leg_fwd 23 35
+torso_lean 21 30
+mantle_lean 22 30
+head 22 22
+sword_sw 11 35
+arm_low_back 21 32
 frame 45
-cape_run 8 26
-arm_back 24 30 back
-leg_stand 19 35 back
-leg_fwd 21 35
-torso 24 26
-mantle 22 26
-head 22 18
+cape_run 11 27
+arm_back 26 30 back
+leg_back 18 35 back
+leg_fwd 23 35
+torso_lean 24 28
+mantle_fly1 19 28
+head 25 20
 smear2 31 15
-sword_ne 32 13
-arm_high_fwd 29 23
+sword_ne 33 13
+arm_high_fwd 30 23
 frame 90
-cape_run2 8 25
-arm_back 24 30 back
-leg_stand 19 35 back
-leg_fwd 21 35
-torso 24 26
-mantle 22 26
+cape_run2 11 26
+arm_back 26 30 back
+leg_back 18 35 back
+leg_fwd 23 35
+torso_lean 24 28
+mantle_fly2 19 28
+sword_n 28 9
+arm_up 29 19
+head 25 20
+smear2f 26 9
+frame 110
+cape 22 27
+arm_back 25 30 back
+leg_back 18 35 back
+leg_fwd 23 35
+torso_lean 23 28
+mantle_lean 24 28
 sword_n 27 9
 arm_up 28 19
-head 21 17
-smear2f 26 9
-frame 120
-cape 19 27
-arm_back 23 31 back
-leg_stand 19 35 back
-leg_fwd 21 35
-torso 23 27
-mantle 21 27
-sword_n 26 10
-arm_up 27 20
-head 20 18
+head 24 20
 
 anim attack3 12
-frame 140
-cape 13 29
-arm_back 17 33 back
-leg_tuck 17 37 back
-leg_fwd 22 35
-torso 17 29
-mantle 15 29
-sword_nw 11 12
-arm_up 21 22
-head 12 20
+frame 130
+cape 18 29
+arm_back 21 32 back
+leg_tuck 19 37 back
+leg_fwd 23 35
+torso_lean 19 30
+mantle_lean 20 30
+sword_nw 14 11
+arm_up 24 21
+head 20 22
 frame 40
-cape_run 9 29
-arm_back 25 33 back
-leg_back 16 35 back
+cape_run 12 29
+arm_back 27 32 back
+leg_back 18 35 back
 leg_fwd 23 35
-torso 25 29
-mantle 23 29
-head 24 21
+torso_lean 25 30
+mantle_fly1 20 30
+head 26 22
 smear3 21 10
-sword_se 33 35
-arm_low 30 32
+sword_se 34 34
+arm_low 31 31
 frame 110
-cape_run2 9 28
-arm_back 25 33 back
-leg_back 16 35 back
+cape_run2 12 28
+arm_back 27 32 back
+leg_back 18 35 back
 leg_fwd 23 35
-torso 25 29
-mantle 23 29
-head 24 21
+torso_lean 25 30
+mantle_fly2 20 30
+head 26 22
 smear3f 39 12
-sword_se 33 35
-arm_low 30 32
-frame 170
-cape2 20 29
-arm_back 24 32 back
-leg_back 16 35 back
+sword_se 34 34
+arm_low 31 31
+frame 160
+cape2 23 30
+arm_back 26 32 back
+leg_back 18 35 back
 leg_fwd 23 35
-torso 24 28
-mantle 22 28
-head 22 20
-sword_se 32 34
-arm_low 29 31
+torso_lean 24 30
+mantle_lean 25 30
+head 25 22
+sword_se 33 34
+arm_low 30 31
+
+anim jump 12
+frame 70
+cape2 16 30
+arm_back 20 33 back
+leg_tuck 17 37 back
+leg_fwd 21 35
+torso_lean 19 30
+mantle_lean 20 30
+head 20 22
+arm_low_back 20 32
+frame 70
+cape_up 13 15
+arm_upback 16 21 back
+leg_pass 19 35 back
+leg_stand 22 35
+torso 20 25
+mantle_fly1 11 25
+head 16 16
+arm_up 24 18
+frame 55 rot=0
+spin_trail 11 19
+cape_run2 6 24
+arm_back 21 30 back
+leg_tuck 17 33 back
+leg_tuck 19 33
+torso 20 27
+mantle_fly2 11 27
+head 18 19
+arm_down 25 29
+frame 55 rot=90
+spin_trail 11 19
+cape_run2 6 24
+arm_back 21 30 back
+leg_tuck 17 33 back
+leg_tuck 19 33
+torso 20 27
+mantle_fly2 11 27
+head 18 19
+arm_down 25 29
+frame 55 rot=180
+spin_trail 11 19
+cape_run2 6 24
+arm_back 21 30 back
+leg_tuck 17 33 back
+leg_tuck 19 33
+torso 20 27
+mantle_fly2 11 27
+head 18 19
+arm_down 25 29
+frame 55 rot=270
+spin_trail 11 19
+cape_run2 6 24
+arm_back 21 30 back
+leg_tuck 17 33 back
+leg_tuck 19 33
+torso 20 27
+mantle_fly2 11 27
+head 18 19
+arm_down 25 29
+frame 90
+cape_up 13 17
+arm_upback 16 23 back
+leg_pass 19 35 back
+leg_fwd 21 35
+torso 20 27
+mantle_fly2 11 27
+head 16 18
+arm_fwd 25 30
