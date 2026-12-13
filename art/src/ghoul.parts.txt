@@ -1,4 +1,4 @@
-; 구울 (잡몹): 신성력 없는 곳에서 죽어 저주로 일어난 시체. 등이 굽고 팔이 길다
+; 구울 (잡몹): 신성력 없는 곳에서 죽어 저주로 일어난 시체. 등이 굽고 팔이 길다. 남주보다 작게 (약 22px)
 ; 피부 (창백한 회녹색)
 H a8b4a0
 S 8a9a86
@@ -17,46 +17,36 @@ h 2a2624
 ; 맞았을 때·뒤쪽 팔다리
 @tone back S>s s>t H>s R>r b>s
 === head
-..hhhh..
-.hhhSSh.
-hhhSSSHS
-hhSSSEeS
-.hsSSSSS
-.tssSbSb
-..tsSrbr
-...tsss.
+..hhh..
+.hhSSh.
+hhSSHSS
+hSSSEeS
+.sSSSSS
+.tsSbSb
+..tsss.
 === torso
-....RRRR..
-..RRRSSRR.
-.RRSSbSbR.
-RRSHbSbSR.
-RrSSSSSR..
-RrrRRRr...
-.rRRrRr...
-..rRRr....
-..rrr.....
+...RRRR.
+.RRSSSR.
+RRSbSbR.
+RrSHSSR.
+RrrRRr..
+.rRRr...
+..rr....
 === leg
 .RRr
-.RRr
-.Rr.
 .Rr.
 .tS.
-..Ss
 ..Ss
 .tSs
-.tS.
 .tS.
 .SS.
 .SSs
 SSss
 === leg_step
 RRr...
-.RRr..
-..RRs.
+.RRs..
 ..tSs.
 ...Ss.
-...Ss.
-..tSs.
 ..tS..
 ..SS..
 ..SSs.
@@ -65,32 +55,25 @@ RRr...
 RR.
 RSs
 .Ss
-.Ss
-.tS
 .tS
 .SS
-.Ss
 bSb
 b.b
 === arm_reach
-RRSSSSSsb.
-.rtssSSSbb
-........b.
+RRSSSsb.
+.rtsSSbb
+......b.
 === arm_raise
 b.b.
 bSb.
-SSs.
-tS..
-tS..
 SS..
+tS..
 RS..
 RR..
 === claw_fx
-.......e
-.....eE.
-...eE...
-.eE....e
-eE...eE.
-...eE...
-.eE.....
-eE......
+.....e
+...eE.
+.eE..e
+eE.eE.
+..eE..
+.eE...

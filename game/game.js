@@ -431,7 +431,7 @@ function swordHit(s) {
     if (overlap(box, bodyBox(g))) {
       P.hits.add(g); hurtGhoul(g, s.dmg + (P.combo >= 1 ? 1 : 0), P.face, 130);   // 3연베기(스킬)는 한 대마다 +1
       hitstop = 0.06; shake = 3;
-      spark(g.x - P.face * 2, g.y - 16, 9, '#ffffff', 140, 0.18);
+      spark(g.x - P.face * 2, g.y - 12, 9, '#ffffff', 140, 0.18);
       if (P.state === 'airattack') P.vy = Math.min(P.vy, -60);   // 공중에서 맞히면 살짝 뜸
     }
   }
@@ -459,7 +459,7 @@ const GHOUL_SPOTS = [33, 48, 50, 66, 74, 76, 85, 87, 102, 111, 112, 128, 130, 13
 function spawnGhouls() {
   ghouls.length = 0;
   for (const tx of GHOUL_SPOTS) {
-    const g = { x: tx * TILE + 8, y: 0, vx: 0, vy: 0, w: 12, h: 24, face: -1, hp: 4, anim: new Anim('ghoul'),
+    const g = { x: tx * TILE + 8, y: 0, vx: 0, vy: 0, w: 12, h: 19, face: -1, hp: 4, anim: new Anim('ghoul'),
       state: 'idle', t: 0, cd: 0.5 + Math.random(), spd: 34 + Math.random() * 12, dead: false, gone: 0, hitDone: false };
     // 위에서 떨어뜨려 땅/발판 위에 세움
     let ty = 0; while (ty < ROWS && !solid(tx, ty) && !plat(tx, ty)) ty++;
@@ -490,7 +490,7 @@ function updateGhoul(g, dt) {
     case 'attack': {
       g.vx = g.anim.frame === 1 ? g.face * 90 : g.vx * 0.8;
       if (!g.hitDone && (g.anim.frame === 1 || g.anim.frame === 2)) {
-        const box = g.face > 0 ? { x0: g.x, x1: g.x + 26, y0: g.y - 26, y1: g.y - 4 } : { x0: g.x - 26, x1: g.x, y0: g.y - 26, y1: g.y - 4 };
+        const box = g.face > 0 ? { x0: g.x, x1: g.x + 24, y0: g.y - 22, y1: g.y - 2 } : { x0: g.x - 24, x1: g.x, y0: g.y - 22, y1: g.y - 2 };
         if (overlap(box, bodyBox(P)) && P.state !== 'dash') { hurtPlayer(g.face); g.hitDone = true; }
       }
       if (g.anim.done) { g.state = 'idle'; g.cd = 1.0 + Math.random() * 0.5; }
