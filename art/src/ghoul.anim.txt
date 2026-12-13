@@ -1,0 +1,123 @@
+; 구울 동작. 뒤 → 앞 순서. 발끝 y=46
+anim idle 3
+frame 450
+arm_hang 20 25 back
+leg 16 34 back
+leg 19 34
+torso 17 23
+head 24 18
+arm_hang 24 25
+frame 450
+arm_hang 20 26 back
+leg 16 34 back
+leg 19 34
+torso 17 24
+head 24 19
+arm_hang 24 26
+
+anim walk 7
+frame 160
+arm_hang 19 25 back
+leg_step 17 36 back
+leg 17 34
+torso 17 23
+head 24 18
+arm_hang 25 25
+frame 160
+arm_hang 20 26 back
+leg 17 34 back
+leg 18 34
+torso 17 24
+head 25 19
+arm_hang 24 26
+frame 160
+arm_hang 21 25 back
+leg 15 34 back
+leg_step 19 36
+torso 17 23
+head 24 18
+arm_hang 23 25
+frame 160
+arm_hang 20 26 back
+leg 18 34 back
+leg 17 34
+torso 17 24
+head 25 19
+arm_hang 24 26
+
+anim attack 8
+frame 320
+arm_raise 17 17 back
+leg 15 34 back
+leg 18 34
+torso 15 24
+head 21 19
+arm_raise 20 16
+frame 70
+arm_hang 22 26 back
+leg_step 18 36 back
+leg 23 34
+torso 20 24
+head 28 20
+arm_reach 27 28
+claw_fx 34 23
+frame 160
+arm_hang 22 26 back
+leg_step 18 36 back
+leg 23 34
+torso 20 24
+head 28 20
+arm_reach 27 29
+frame 220
+arm_hang 20 26 back
+leg 16 34 back
+leg 19 34
+torso 17 24
+head 24 19
+arm_hang 24 26
+
+anim hurt 10
+frame 60 flash
+arm_hang 18 25 back
+leg 15 34 back
+leg 18 34
+torso 15 23
+head 21 17
+arm_hang 22 25
+frame 140
+arm_hang 18 25 back
+leg 15 34 back
+leg 18 34
+torso 15 23
+head 21 17
+arm_hang 22 25
+
+anim death 8
+frame 60 flash
+arm_hang 18 25 back
+leg 15 34 back
+leg 18 34
+torso 15 23
+head 21 17
+arm_hang 22 25
+frame 160
+arm_hang 19 30 back
+leg_step 15 38 back
+leg_step 18 38
+torso 16 29
+head 23 26
+arm_hang 23 31
+frame 140 rot=90 ground
+arm_hang 20 25 back
+leg 16 34 back
+leg 19 34
+torso 17 23
+head 24 18
+arm_hang 24 25
+frame 900 rot=90 ground
+arm_hang 20 25 back
+leg 16 34 back
+leg 19 34
+torso 17 23
+head 24 18
+arm_hang 24 25

@@ -1,0 +1,96 @@
+; 구울 (잡몹): 신성력 없는 곳에서 죽어 저주로 일어난 시체. 등이 굽고 팔이 길다
+; 피부 (창백한 회녹색)
+H a8b4a0
+S 8a9a86
+s 66756a
+t 465048
+; 넝마
+R 4e3e3c
+r 30262a
+; 뼈·이빨
+b d8d0b8
+; 마왕 쪽 저주의 빛 (눈, 할퀴기)
+e d89cff
+E 9a50d8
+; 머리카락
+h 2a2624
+; 맞았을 때·뒤쪽 팔다리
+@tone back S>s s>t H>s R>r b>s
+=== head
+..hhhh..
+.hhhSSh.
+hhhSSSHS
+hhSSSEeS
+.hsSSSSS
+.tssSbSb
+..tsSrbr
+...tsss.
+=== torso
+....RRRR..
+..RRRSSRR.
+.RRSSbSbR.
+RRSHbSbSR.
+RrSSSSSR..
+RrrRRRr...
+.rRRrRr...
+..rRRr....
+..rrr.....
+=== leg
+.RRr
+.RRr
+.Rr.
+.Rr.
+.tS.
+..Ss
+..Ss
+.tSs
+.tS.
+.tS.
+.SS.
+.SSs
+SSss
+=== leg_step
+RRr...
+.RRr..
+..RRs.
+..tSs.
+...Ss.
+...Ss.
+..tSs.
+..tS..
+..SS..
+..SSs.
+.SSss.
+=== arm_hang
+RR.
+RSs
+.Ss
+.Ss
+.tS
+.tS
+.SS
+.Ss
+bSb
+b.b
+=== arm_reach
+RRSSSSSsb.
+.rtssSSSbb
+........b.
+=== arm_raise
+b.b.
+bSb.
+SSs.
+tS..
+tS..
+SS..
+RS..
+RR..
+=== claw_fx
+.......e
+.....eE.
+...eE...
+.eE....e
+eE...eE.
+...eE...
+.eE.....
+eE......

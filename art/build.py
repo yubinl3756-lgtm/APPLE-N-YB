@@ -16,7 +16,7 @@
 같은 부위를 여러 동작에서 재사용하므로, 동작이 늘어나도 새로 그릴 부위만 추가하면 된다.
 외곽선은 조립이 끝난 뒤 바깥쪽에 1px 자동으로 그린다.
 """
-import os, glob
+import os, glob, json
 from PIL import Image
 
 FRAME = 64
@@ -118,6 +118,7 @@ def build(here):
     src, out = os.path.join(here, 'src'), os.path.join(here, 'characters')
     os.makedirs(out, exist_ok=True)
     overview = []
+    meta = {}
     for ppath in sorted(glob.glob(os.path.join(src, '*.parts.txt'))):
         name = os.path.basename(ppath)[:-len('.parts.txt')]
         pal, tones, parts = parse_parts(ppath)
@@ -125,6 +126,8 @@ def build(here):
         cols = max(len(a['frames']) for a in anims)
         sheet = Image.new('RGBA', (FRAME * cols, FRAME * len(anims)), (0, 0, 0, 0))
         rows = []
+        meta[name] = {'sheet': f'{name}.png', 'frame': FRAME,
+                      'anims': {a['name']: {'row': r, 'ms': a['ms']} for r, a in enumerate(anims)}}
         for r, a in enumerate(anims):
             imgs = [compose(f, pal, tones, parts, f'{name}/{a["name"]}', a['rot'][i], a['flags'][i]) for i, f in enumerate(a['frames'])]
             for c, im in enumerate(imgs): sheet.paste(im, (c * FRAME, r * FRAME))
@@ -135,6 +138,9 @@ def build(here):
             rows.append(imgs)
         sheet.save(os.path.join(out, f'{name}.png'))
         overview.append(rows)
+    # 게임에서 읽는 동작 목록 (파일을 바로 열어도 되게 js로)
+    with open(os.path.join(out, 'sprites.js'), 'w', encoding='utf-8') as f:
+        f.write('// build.py가 만든 파일. 직접 고치지 말 것\nwindow.SPRITES = ' + json.dumps(meta, ensure_ascii=False) + ';\n')
     # 전체 미리보기: 캐릭터별 모든 동작의 모든 프레임
     pad = 2
     allrows = [r for rows in overview for r in rows]

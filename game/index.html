@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>시험 맵</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0a10; color: #8d879a; font-family: sans-serif; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+  #keys { font-size: 13px; padding: 8px 0 0; letter-spacing: .02em; }
+  #keys b { color: #d8d2e4; font-weight: 600; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="keys">
+  <b>← →</b> 이동 · <b>Shift</b> 누른 채로 걷기 · <b>Z</b> 점프 (공중에서 한 번 더: 2단 점프) ·
+  <b>X</b> 공격 (칼: 3타 / 스태프: 마력탄) · <b>C</b> 대시 · <b>A</b> 무기 교체
+</div>
+<script src="../art/characters/sprites.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
