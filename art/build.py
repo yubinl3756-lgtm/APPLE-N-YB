@@ -1,93 +1,121 @@
-"""픽셀 아트 빌드 스크립트.
+"""픽셀 아트 빌드 스크립트 (부위 조립 방식).
 
-art/src/<이름>.txt 파일을 읽어 PNG로 만든다.
-파일 형식:
-  팔레트 줄:  <글자> <색상hex>        (예: H 2b2230)
-  프레임 시작: === <프레임이름>
-  그 아래 줄들: 픽셀 한 칸 = 글자 한 개. '.'은 투명.
-외곽선: 투명 칸과 맞닿은 칸 바깥에 자동으로 1px 외곽선을 그린다 (대각선 포함, 모서리가 각지게).
-         (그 칸 색을 어둡게 한 색. 직접 '#'로 찍은 곳은 그대로 둔다)
-모든 프레임은 FRAME×FRAME 칸 안에 발끝 기준 가운데 정렬된다.
+캐릭터마다 두 파일을 쓴다.
+  src/<이름>.parts.txt  색 팔레트 + 부위(머리, 몸통, 팔, 다리…)를 픽셀 하나하나 글자로 그린 것
+  src/<이름>.anim.txt   동작별 프레임: 각 프레임에 어떤 부위를 어디에 놓을지 적은 것
+
+부위 파일 형식
+  <글자> <색hex>            팔레트 ('.'은 투명)
+  @tone <이름> A>B C>D ...  색 바꾸기 규칙 (예: 뒤쪽 팔다리를 어둡게)
+  === <부위이름>            그 아래 줄들이 부위 그림
+동작 파일 형식
+  anim <동작이름> <초당 프레임>
+  frame                      새 프레임 시작
+  <부위> <x> <y> [tone]      부위의 왼쪽 위를 (x, y)에 놓음. 적은 순서대로 겹쳐 그림
+같은 부위를 여러 동작에서 재사용하므로, 동작이 늘어나도 새로 그릴 부위만 추가하면 된다.
+외곽선은 조립이 끝난 뒤 바깥쪽에 1px 자동으로 그린다.
 """
-import sys, os, glob
+import os, glob
 from PIL import Image
 
-FRAME = 32          # 한 프레임 크기 (액션 동작 여유 포함)
-SCALE = 12          # 미리보기 확대 배율
-OUTLINE_DARK = (13, 11, 16)
+FRAME = 40
+SCALE = 10
+OUTLINE = (26, 20, 38, 255)   # 아주 까만색 대신 짙은 남색
+BG = (38, 33, 46, 255)
 
 def hexc(h):
     h = h.strip().lstrip('#')
-    return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
+    return tuple(int(h[i:i+2], 16) for i in (0, 2, 4)) + (255,)
 
-def parse(path):
-    pal, frames, cur = {'.': None}, {}, None
+def parse_parts(path):
+    pal, tones, parts, cur = {'.': None}, {}, {}, None
     for raw in open(path, encoding='utf-8'):
         line = raw.rstrip('\n')
-        if line.startswith(';'): continue
+        if not line.strip() or line.startswith(';'): continue
         if line.startswith('==='):
-            cur = line[3:].strip(); frames[cur] = []; continue
+            cur = line[3:].strip(); parts[cur] = []; continue
+        if line.startswith('@tone'):
+            _, name, *rules = line.split()
+            tones[name] = dict(r.split('>') for r in rules); continue
         if cur is None:
-            p = line.split()
-            if len(p) >= 2 and len(p[0]) == 1:
-                pal[p[0]] = hexc(p[1])
-        elif line.strip() and not line.startswith(';'):
-            frames[cur].append(line.split(';')[0].rstrip())
-    return pal, frames
+            k, v = line.split()[:2]; pal[k] = hexc(v)
+        else:
+            parts[cur].append(line.split(';')[0].rstrip())
+    return pal, tones, parts
 
-def render(pal, rows):
-    h = len(rows); w = max(len(r) for r in rows)
-    im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); px = im.load()
-    for y, r in enumerate(rows):
-        for x, ch in enumerate(r):
-            if ch not in pal: raise SystemExit(f'팔레트에 없는 글자 {ch!r} (줄 {y+1})')
-            c = pal[ch]
-            if c: px[x, y] = c + (255,)
-    return im
+def parse_anim(path):
+    anims, cur, frame = [], None, None
+    for raw in open(path, encoding='utf-8'):
+        line = raw.split(';')[0].strip()
+        if not line: continue
+        w = line.split()
+        if w[0] == 'anim':
+            cur = {'name': w[1], 'fps': float(w[2]), 'frames': []}; anims.append(cur)
+        elif w[0] == 'frame':
+            frame = []; cur['frames'].append(frame)
+        else:
+            frame.append((w[0], int(w[1]), int(w[2]), w[3] if len(w) > 3 else None))
+    return anims
+
+def compose(frame, pal, tones, parts, where):
+    im = Image.new('RGBA', (FRAME, FRAME), (0, 0, 0, 0)); px = im.load()
+    for name, x0, y0, tone in frame:
+        if name not in parts: raise SystemExit(f'{where}: 없는 부위 {name}')
+        tmap = tones.get(tone, {}) if tone else {}
+        for y, row in enumerate(parts[name]):
+            for x, ch in enumerate(row):
+                if ch == '.': continue
+                ch = tmap.get(ch, ch)
+                if ch not in pal: raise SystemExit(f'{where}: 팔레트에 없는 글자 {ch!r} (부위 {name})')
+                X, Y = x0 + x, y0 + y
+                if 0 <= X < FRAME and 0 <= Y < FRAME: px[X, Y] = pal[ch]
+    return outline(im)
 
 def outline(im):
-    w, h = im.size
-    big = Image.new('RGBA', (w + 2, h + 2), (0, 0, 0, 0)); big.paste(im, (1, 1))
-    src = big.load(); out = big.copy(); o = out.load()
-    for y in range(h + 2):
-        for x in range(w + 2):
+    src = im.load(); out = im.copy(); o = out.load()
+    for y in range(FRAME):
+        for x in range(FRAME):
             if src[x, y][3]: continue
-            for dx, dy in ((1,0),(-1,0),(0,1),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1)):
+            for dx, dy in ((1,0),(-1,0),(0,1),(0,-1)):
                 nx, ny = x + dx, y + dy
-                if 0 <= nx < w + 2 and 0 <= ny < h + 2 and src[nx, ny][3]:
-                    o[x, y] = OUTLINE_DARK + (255,); break
+                if 0 <= nx < FRAME and 0 <= ny < FRAME and src[nx, ny][3]:
+                    o[x, y] = OUTLINE; break
     return out
 
-def place(im):
-    f = Image.new('RGBA', (FRAME, FRAME), (0, 0, 0, 0))
-    f.paste(im, ((FRAME - im.width) // 2, FRAME - im.height - 2), im)
-    return f
+def on_bg(im):
+    b = Image.new('RGBA', im.size, BG); b.paste(im, (0, 0), im); return b
 
-def build(src_dir, out_dir):
-    os.makedirs(out_dir, exist_ok=True)
-    previews = []
-    for path in sorted(glob.glob(os.path.join(src_dir, '*.txt'))):
-        name = os.path.splitext(os.path.basename(path))[0]
-        pal, frames = parse(path)
-        imgs = [place(outline(render(pal, rows))) for rows in frames.values()]
-        sheet = Image.new('RGBA', (FRAME * len(imgs), FRAME), (0, 0, 0, 0))
-        for i, im in enumerate(imgs): sheet.paste(im, (i * FRAME, 0))
-        sheet.save(os.path.join(out_dir, f'{name}.png'))
-        previews.append(imgs[0])
-    # 전체 미리보기 (첫 프레임끼리, 여백을 잘라 나란히)
-    bg = (38, 33, 46, 255)
-    crops = [im.crop(im.getbbox()) for im in previews]
-    pad = 8
-    pw = sum(c.width for c in crops) + pad * (len(crops) + 1)
-    ph = max(c.height for c in crops) + pad * 2
-    prev = Image.new('RGBA', (pw, ph), bg)
-    x = pad
-    for c in crops:
-        prev.paste(c, (x, ph - pad - c.height), c); x += c.width + pad
-    prev = prev.resize((prev.width * SCALE, prev.height * SCALE), Image.NEAREST)
-    prev.save(os.path.join(out_dir, '_preview.png'))
+def build(here):
+    src, out = os.path.join(here, 'src'), os.path.join(here, 'characters')
+    os.makedirs(out, exist_ok=True)
+    overview = []
+    for ppath in sorted(glob.glob(os.path.join(src, '*.parts.txt'))):
+        name = os.path.basename(ppath)[:-len('.parts.txt')]
+        pal, tones, parts = parse_parts(ppath)
+        anims = parse_anim(os.path.join(src, name + '.anim.txt'))
+        cols = max(len(a['frames']) for a in anims)
+        sheet = Image.new('RGBA', (FRAME * cols, FRAME * len(anims)), (0, 0, 0, 0))
+        rows = []
+        for r, a in enumerate(anims):
+            imgs = [compose(f, pal, tones, parts, f'{name}/{a["name"]}') for f in a['frames']]
+            for c, im in enumerate(imgs): sheet.paste(im, (c * FRAME, r * FRAME))
+            # 동작별 움직이는 미리보기
+            gif = [on_bg(im).resize((FRAME * SCALE, FRAME * SCALE), Image.NEAREST).convert('P', palette=Image.ADAPTIVE) for im in imgs]
+            gif[0].save(os.path.join(out, f'{name}_{a["name"]}.gif'), save_all=True, append_images=gif[1:],
+                        duration=int(1000 / a['fps']), loop=0, disposal=2)
+            rows.append(imgs)
+        sheet.save(os.path.join(out, f'{name}.png'))
+        overview.append(rows)
+    # 전체 미리보기: 캐릭터별 모든 동작의 모든 프레임
+    pad = 2
+    allrows = [r for rows in overview for r in rows]
+    w = max(len(r) for r in allrows) * (FRAME + pad) + pad
+    h = len(allrows) * (FRAME + pad) + pad
+    prev = Image.new('RGBA', (w, h), BG)
+    for i, r in enumerate(allrows):
+        for j, im in enumerate(r): prev.paste(im, (pad + j * (FRAME + pad), pad + i * (FRAME + pad)), im)
+    prev.resize((w * 6, h * 6), Image.NEAREST).save(os.path.join(out, '_preview.png'))
 
 if __name__ == '__main__':
-    here = os.path.dirname(os.path.abspath(__file__))
-    build(os.path.join(here, 'src'), os.path.join(here, 'characters'))
+    build(os.path.dirname(os.path.abspath(__file__)))
     print('ok')

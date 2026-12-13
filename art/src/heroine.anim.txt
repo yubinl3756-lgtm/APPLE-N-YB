@@ -1,0 +1,35 @@
+; 여주 동작. 프레임 40×40, 발끝 y=38
+
+anim idle 3
+frame
+veil_back 13 20
+skirt 15 28
+torso 17 21
+head 15 13
+frame
+veil_back2 13 20
+skirt 15 28
+torso 17 21
+head 15 14
+
+anim walk 6
+frame
+veil_back2 12 20
+skirt_w1 15 28
+torso 17 21
+head 15 13
+frame
+veil_back 13 19
+skirt 15 28
+torso 17 20
+head 15 12
+frame
+veil_back2 12 20
+skirt_w3 14 28
+torso 17 21
+head 15 13
+frame
+veil_back 13 19
+skirt 15 28
+torso 17 20
+head 15 12

@@ -1,0 +1,196 @@
+; 남주 부위 — 오른쪽을 보는 옆모습. 프레임 32×32, 발끝 y=30
+; 머리카락
+H 2b2438
+h 4a3f62
+j 75689a
+J b0a4d0
+; 피부, 눈
+S f6d2b4
+s dca488
+t a8705e
+# 1a1426
+; 목도리 (포인트 색)
+R c83c3c
+r 8e2834
+x 5a1a2a
+q f2705a
+; 코트
+C 3c4c70
+c 2a3654
+d 1c2440
+k 5c7098
+K 92a6c8
+; 셔츠, 벨트
+I e6dccb
+i aca290
+B 5c3c2a
+b e6be64
+; 바지, 부츠
+P 34304a
+p 22202f
+z 16141f
+O 7a4e34
+o 4e3022
+u a26c48
+; 뒤쪽 팔다리는 한 단계 어둡게
+@tone back P>p p>z O>o u>o o>z C>c k>c K>c c>d S>s s>t
+=== head
+.....hh..
+...HhhjH.
+HHhhjJhh.
+.HHhjhhhh
+HHHhhhSSS
+.HHhhSS#S
+..HhsSSSs
+...Htss..
+=== scarf
+qRRRr
+rRRxr
+=== scarf_tail_idle
+.rRR
+rRq.
+rR..
+.r..
+.x..
+..x.
+=== scarf_tail_idle2
+.rRR
+rRq.
+.rR.
+.r..
+..x.
+..x.
+=== scarf_tail_run
+.......rRRR
+..qRRRRRr..
+rrxx.......
+=== scarf_tail_run2
+......rRRRR
+.qRRRRr....
+x..........
+=== scarf_tail_down
+RR
+Rq
+rR
+rR
+.r
+.x
+.x
+=== scarf_tail_up
+x..
+rx.
+.rR
+.rR
+.Rq
+..R
+..R
+=== torso
+cCCkK
+cCIkK
+cCikK
+dBbBk
+cCCkK
+dCCkK
+dcCck
+=== coat_tail
+dcCC
+dcCk
+dc.k
+d..k
+d...
+=== coat_tail_run
+...dcCCk
+.ddcCCk.
+dd.cc...
+d.......
+=== arm_down
+kK
+CK
+CK
+cK
+CK
+cK
+SS
+st
+=== arm_fwd
+kK...
+CKk..
+.cKK.
+..cSS
+...st
+=== arm_bk
+..kK
+.kKc
+kKc.
+Ss..
+s...
+=== arm_upback
+SS..
+ts..
+.Kk.
+.KC.
+..Kk
+..KC
+=== arm_back
+cC
+cC
+cC
+cC
+cC
+ss
+=== leg_stand
+PP.
+PP.
+Pp.
+Pp.
+PP.
+Pp.
+Pp.
+Pp.
+OO.
+Ou.
+OOO
+=== leg_fwd
+PP.....
+PPp....
+.PPp...
+..PPp..
+...PPp.
+....PP.
+....Pp.
+....Pp.
+....OO.
+....OuO
+....OOO
+=== leg_back
+....PP
+...PPp
+...PPp
+..PPp.
+..PPp.
+.PPp..
+.PPp..
+PPp...
+OO....
+Oo....
+o.....
+=== leg_tuck
+PPPPp.
+.PPPPp
+....Pp
+....Pp
+....OO
+....Ou
+....OOO
+=== leg_pass
+PP.
+PPp
+.Pp
+.Pp
+.PP
+.Pp
+.Pp
+PP.
+OO.
+Ou.
+OOO

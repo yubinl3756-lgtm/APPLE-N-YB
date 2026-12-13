@@ -1,0 +1,104 @@
+; 여주 부위 — 오른쪽을 보는 옆모습. 장식 없이 수수하게, 금빛 눈만 포인트
+; 베일
+X ece6dc
+V c8c0b4
+v 948c82
+u 625c58
+; 머리카락
+Y ecdca4
+y c8ae78
+z 8e7652
+; 피부, 눈 (미래시)
+S f6d6ba
+s dcaa90
+t aa7a66
+E e8a82c
+e 9a6418
+; 로브
+L e6e0d6
+M c6bfb2
+N 948c80
+n 66605a
+; 허리끈, 신발
+G 8a7a5a
+g 5e5240
+F 5a4a42
+=== head
+...XXXX..
+.XXVVVVX.
+XVVvYYYVX
+VVvYyYYYY
+VvYyYSSSY
+VvYyYSSES
+VvYyySSSs
+uvyz.tss.
+=== veil_back
+..Vv.
+.VVvu
+.Vvu.
+VVvu.
+Vvvu.
+Vvu..
+vvu..
+vvu..
+vu...
+vu...
+uu...
+u....
+=== veil_back2
+..Vv.
+.VVvu
+.Vvu.
+.Vvu.
+VVvu.
+Vvu..
+Vvu..
+vvu..
+.vu..
+.vu..
+.uu..
+..u..
+=== torso
+MLLLN
+MLLLN
+MLLMN
+GGgGN
+MLSSN
+MLstN
+MLLLN
+=== skirt
+.NMLLLMN.
+.NMLLLMN.
+.NMLLLMN.
+NMLLLLMN.
+NMLLLLMN.
+NMLLLLLMN
+NMLLLLLMN
+NMLLLLLMN
+NMMLLLLMMN
+NNMMLLMMNN
+nnNNMMNNnn
+=== skirt_w1
+.NMLLLMN..
+.NMLLLMN..
+.NMLLLLMN.
+NMLLLLLMN.
+NMLLLLLMN.
+NMLLLLLLMN
+NMLLLLLLMN
+NMLLLLLLMN
+NMMLLLLLMN
+NNMMLLLMMN
+nnNNMMNNFF
+=== skirt_w3
+..NMLLLMN.
+..NMLLLMN.
+.NMLLLLMN.
+.NMLLLLMN.
+NMLLLLLMN.
+NMLLLLLMN.
+NMLLLLLLMN
+NMLLLLLLMN
+NMMLLLLLMN
+NNMMLLLMMN
+FFnNNMMNnn
