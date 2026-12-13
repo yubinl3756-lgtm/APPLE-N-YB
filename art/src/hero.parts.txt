@@ -13,6 +13,9 @@ S f6d2b4
 s dca488
 t a8705e
 # 1a1426
+; 후드 그림자 속 얼굴, 눈빛
+x 5a3e36
+g d8c8b0
 ; 망토 안 옷 (짙은 회색 튜닉)
 C 3c3a42
 c 2a2830
@@ -35,9 +38,9 @@ u a26c48
 ....nmMW..
 ..nmMMMWw.
 .nmMMMMMWw
-nnmMMMMhhw
-.nmMMMhhSS
-..nmMhsS#S
+nnmMMMMMWw
+.nmMMMnnnW
+..nmMnxgxS
 ...nmsSSSs
 ....ntss..
 === torso
@@ -142,8 +145,10 @@ OOO
 === mantle
 mMMMWw
 nmMMWw
+nmMMWw
 .nmMW.
-..nm..
+.nmM..
+..n...
 === cape
 ..nmMW
 .nmMMW
@@ -152,9 +157,14 @@ nmMMMW
 nmMMMW
 nmMMMMW
 nmmMMMW
+nmmMMMW
+nmMmMMW
+nmMmMMW
+nm.mMMW
 nm.mMMW
 n..mMW.
 n...mW.
+n....W.
 === cape2
 ..nmMW
 .nmMMW
@@ -163,27 +173,33 @@ nmMMMW
 nmMMMW
 nmMMMMW
 nmmMMMW
-nmmMMW.
+nmmMMMW
+nmMmMMW
+nmMmMW.
+nm.mMW.
+.n.mMW.
 .n.mMW.
 .n..mW.
+..n..W.
 === cape_run
-.....nmMMW
-...nnmMMMW
-.nnmMMMMW.
-nmmMMMW...
-nm.mW.....
-n.........
+.........nmMMW
+......nnnmMMMW
+...nnnmMMMMMW.
+.nnmmMMMMW....
+nmmMW.mW......
+n.mW..........
 === cape_run2
-......nmMW
-..nnnmMMMW
-nnmmMMMMW.
-.nmMMW....
-n.mW......
+..........nmMW
+....nnnnnmMMMW
+.nnnmmMMMMMW..
+nnmMMMW.......
+.nmW..........
 === cape_up
-n.....
-nm....
-.nm...
-.nmM..
-..nmMW
-..nmMW
-...mMW
+n......
+nm.....
+.nm....
+.nmM...
+..nmM..
+..nmMW.
+..nmMW.
+...mMW.
