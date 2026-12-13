@@ -1,27 +1,20 @@
-; 여주(성녀) — 오른쪽을 보는 옆모습
-V f4f0f8
-v cfc6dc
-u 9e93b4
-Y e9d58e
-y c4a866
-S f1c7a1
-s d29b7f
-t a0675e
-E e0a020
-w fff6d8
-# 160e1c
-G d8b24a
-g a07c2c
-W eeeaf2
-X c9c0d8
-x 8f86a6
-L 4a78c8
-l 2e4f94
+; 여주(성녀) — 오른쪽을 보는 옆모습. 장식을 빼고 수수하게, 금빛 눈(미래시)만 포인트
+V d9d4cc
+v a8a29c
+u 6e6a6c
+Y c9b98a
+y 9a8a62
+S e0b896
+s b08872
+E d9a030
+W cfc8bc
+X 9a9288
+x 66605c
+G 7a6a50
 === idle
-.....GGG.....
-....VGLGV....
+....VVVVV....
 ...VVVVVVV...
-...VYYYYYYV..
+..VVYYYYYVV..
 ..VvYYyYYYV..
 ..VvYyYYSSS..
 ..VvYyYSSSS..
@@ -29,14 +22,14 @@ l 2e4f94
 ..VvYyYSSSSS.
 ..VvYyYsSSS..
 ..VvYyYYsS...
-..VvYyGGGGG..
-..VvYGWWWWWG.
-..VvYWWWWSWX.
-..vvWWWGWWWX.
-..vvWWWGLWWX.
-.vvXWWWGLWWXX
-.vXWWWWGLWWWX
-.uXWWWWGLWWWX
-uXWWWWWGLWWWXX
-XWWWWWWGLWWWWX
-GGGGGGGGGGGGGG
+..VvYyVVVV...
+..VvYVWWWWW..
+..VvVWWWWSWX.
+..vvWWWWWWWX.
+..vvWWWGGGWX.
+.vvXWWWWWWWXX
+.vXWWWWWWWWWX
+.uXWWWWWWWWWX
+uXXWWWWWWWWWXX
+XXWWWWWWWWWWWX
+xxxxxxxxxxxxxx

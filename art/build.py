@@ -14,7 +14,7 @@ from PIL import Image
 
 FRAME = 32          # 한 프레임 크기 (액션 동작 여유 포함)
 SCALE = 12          # 미리보기 확대 배율
-OUTLINE_DARK = (22, 14, 28)
+OUTLINE_DARK = (13, 11, 16)
 
 def hexc(h):
     h = h.strip().lstrip('#')
