@@ -15,25 +15,26 @@ a 6a5e58
 j c8bcae
 # 0c0810
 === idle
-a......j....
-aA....jA....
-.aA..aA.....
-..aAKAK.....
-..KKkkkKK...
-.KKkkkkkKK..
-.KKkkkkKKF..
-.KKKKKKKFFF.
-.KKKKKKF#FF.
-.KKKKKKFFZF.
-..KKKKKfFFF.
-...KK.Nffff.
-..NNNNNNNMN.
-.NNMNNNNNMN.
-.NMNNUUNNNMN
-.NMNNUuUNNMN
-NNMNUUuUNNFN
-NMNNUuuUUNMN
-NMNUUuuUUNNMN
-NNNUuuUUUUNMN
-nNUUuuUUUUNNN
+.a...A.......
+..a...A......
+...a...A.....
+....a..KA....
+....KKKKKK...
+...KKkkkkKK..
+..KKkkkkkKFF.
+..KKKkkKKFFF.
+..KKKKKKF#FF.
+..KKKKKKFFZF.
+...KKKKKFFFF.
+...KKK.ffff..
+..NN.NNNNNN..
+.NNNMNNNNNMN.
+.NMMNNUUNNMN.
+.NMNNUUuNNMN.
+NNMNNUuuNNFN.
+NMNNUUuuUNMN.
+NMNNUuuuUNNMN
+NMNUUuuuUUNMN
+MNNUuuuUUUNNN
+NNUUuuuUUUUNN
 nnnnnnnnnnnnn

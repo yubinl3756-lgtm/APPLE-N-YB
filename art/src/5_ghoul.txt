@@ -10,16 +10,17 @@ m c8c0a8
 # 0e0c0a
 === idle
 .....vqqq...
-....vqQQQQ..
-....vQQQQY#.
-....vqQQ#m#.
-..vvqqQQQQ..
-.vqqQQQQQLQ.
+....vQQQQQ..
+...vqQQQQY#.
+...vqQQQQQQ.
+....vqQ#mm#.
+..v.vqQQQ...
+.vvqqQQQQLQ.
 vqqQQQQQQQLQ
 vqQTTTTQQQ.Q
 .vTTrTTTTQ.Q
-.TTTTrTTT..Q
-..rT.TrT....
+.TrTTrTrT..Q
+.T.T.TrT....
 ...vq..qQ...
 ...vq..qQ...
-..vvq..qQQ..
+..vvq..qqQ..

@@ -8,25 +8,25 @@ i 6a4aa8
 J 8a6ad0
 H b6aec0
 === idle
-.....DD.....
-....DDDe....
-...DDDDDe...
-..dDDDDDDe..
-..dDDOOODe..
-.dDDOOOOODe.
-.dDDOOIOIDe.
-.dDDDOOOODe.
-.ddDDDDDDDe.
-.ddDDDDDDDee
-dddDDDDDDDDe
-ddDDDiDDDDDe
-ddDDiJiDDHHe
-ddDDDiDDDDDe
-ddDDDiDDDDDe
-ddDDDiDDDDDe
-ddDDDiDDDDDDe
-ddDDDiDDDDDDe
-ddDDDiDDDDDDe
-dddDDiDDDDDDe
-dddDDiDDDDDDDe
-ddddddddddddde
+......D......
+......DD.....
+.....dDDe....
+.....dDDDe...
+....dDDDDDe..
+....dDOOODe..
+...dDOOOOOe..
+...dDOOIOIe..
+...dDDOOOOe..
+..ddDDDDDDDe.
+..ddDDDDDDDe.
+..ddDDiDDDDe.
+.dddDiJiDDHHe
+.ddDDDiDDDDDe
+.ddDDDiDDDDDe
+.ddDDDiDDDDDe
+dddDDDiDDDDDe
+ddDDDDiDDDDDDe
+ddDDDDiDDDDDDe
+ddDDDDiDDDDDDe
+dddDDDiDDDDDDDe
+ddddddddddddddd
