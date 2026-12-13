@@ -291,9 +291,9 @@ const bodyBox = b => ({ x0: b.x - b.w / 2, x1: b.x + b.w / 2, y0: b.y - b.h, y1:
 const G = 900, RUN = 112, WALK = 46, JUMP = 300, DJUMP = 275, DASH = 270;
 const P = { x: 6 * TILE, y: 13 * TILE, vx: 0, vy: 0, w: 10, h: 26, face: 1, onGround: false,
   hp: 5, maxHp: 5, weapon: 'sword', state: 'move', anim: new Anim('hero'),
-  coyote: 0, djUsed: false, airDashUsed: false, dashCD: 0, boltCD: 0, inv: 0, combo: 0, queued: false, hits: new Set(),
+  coyote: 0, djUsed: false, airDashUsed: false, dashCD: 0, boltCD: 0, slashCD: 0, inv: 0, combo: 0, queued: false, hits: new Set(),
   landT: 0, fallV: 0, deadT: 0, stateT: 0 };
-const BOLT_CD = 0.45;
+const BOLT_CD = 0.45, SLASH_CD = 5;
 const SWORD = { // 칼 판정: 몸 앞쪽 박스, 활성 프레임, 피해, 내딛는 속도
   attack1: { frames: [1, 2], box: [2, -30, 30, -2], dmg: 1, lunge: 150 },
   attack2: { frames: [1, 2], box: [0, -36, 28, 0], dmg: 1, lunge: 150 },
@@ -306,7 +306,7 @@ function startAttack(name) { setState(name === 'air_attack' ? 'airattack' : 'att
 const bolts = [];
 function updatePlayer(dt) {
   const ax = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
-  P.dashCD -= dt; P.boltCD -= dt; P.inv -= dt; P.stateT += dt; P.coyote -= dt; P.landT -= dt;
+  P.dashCD -= dt; P.boltCD -= dt; P.slashCD -= dt; P.inv -= dt; P.stateT += dt; P.coyote -= dt; P.landT -= dt;
   if (pressed.down && P.onGround) P.dropT = 0.25;   // S: 발판 아래로
   P.dropT = (P.dropT || 0) - dt; P.dropping = P.dropT > 0;
 
@@ -328,13 +328,15 @@ function updatePlayer(dt) {
     setState('dash', 'dash'); P.dashCD = 0.55; if (!P.onGround) P.airDashUsed = true;
     dust(P.x, P.y, P.face, 8);
   }
-  // 평타 (좌클릭): 칼만. 스태프는 평타 없음
-  if (pressed.attack && P.weapon === 'sword') {
-    if (P.state === 'attack' && P.anim.frame >= 1 && P.combo < 3) P.queued = true;
-    else if (free && P.onGround) { P.combo = 1; startAttack('attack1'); }
-    else if (free && !P.onGround) startAttack('air_attack');
+  // 평타 (좌클릭): 칼 한 번 베기 / 공중 베기. 스태프는 평타 없음
+  if (pressed.attack && P.weapon === 'sword' && free) {
+    if (P.onGround) { P.combo = 0; startAttack('attack1'); }
+    else startAttack('air_attack');
   }
-  // 스킬 (F, 우클릭): 스태프 마력탄. 칼 스킬은 아직 없음
+  // 스킬 (F, 우클릭): 칼 3연베기 (한 번 누르면 3타 자동) / 스태프 마력탄
+  if (pressed.skill && P.onGround && P.weapon === 'sword' && P.slashCD <= 0 && (free || P.state === 'attack' || P.state === 'swap')) {
+    P.slashCD = SLASH_CD; P.combo = 1; startAttack('attack1');
+  }
   if (pressed.skill && P.weapon === 'staff' && P.boltCD <= 0 && (free || P.state === 'swap')) {
     setState('cast', 'staff_bolt'); P.boltCD = BOLT_CD; P.boltFired = false;
   }
@@ -369,7 +371,7 @@ function updatePlayer(dt) {
       if (s.frames.includes(P.anim.frame)) swordHit(s);
       if (P.state === 'airattack' && P.onGround) { setState('move'); break; }
       if (P.anim.done) {
-        if (P.queued && P.combo < 3) { P.combo++; if (ax) P.face = ax; startAttack('attack' + P.combo); }
+        if (P.combo >= 1 && P.combo < 3) { P.combo++; if (ax) P.face = ax; startAttack('attack' + P.combo); }
         else setState('move');
       }
       break;
@@ -615,7 +617,8 @@ function drawUI() {
     ctx.fillStyle = '#121018'; ctx.fillRect(x, y, 18, 18);
     if (w === 'sword') { ctx.fillStyle = '#e4e8f0'; for (let k = 0; k < 9; k++) ctx.fillRect(x + 4 + k, y + 13 - k, 2, 1); ctx.fillStyle = '#b0904a'; ctx.fillRect(x + 3, y + 11, 4, 1); ctx.fillRect(x + 5, y + 9, 1, 4); }
     else { ctx.fillStyle = '#7a5232'; for (let k = 0; k < 10; k++) ctx.fillRect(x + 4 + k, y + 14 - k, 1, 1); ctx.fillStyle = '#9ccfff'; ctx.fillRect(x + 12, y + 2, 3, 3); ctx.fillStyle = '#e0f2ff'; ctx.fillRect(x + 13, y + 3, 1, 1); }
-    if (w === 'staff' && P.boltCD > 0) { ctx.fillStyle = 'rgba(10,8,16,0.7)'; ctx.fillRect(x, y, 18, Math.round(18 * P.boltCD / BOLT_CD)); }
+    const cd = w === 'staff' ? P.boltCD / BOLT_CD : P.slashCD / SLASH_CD;   // 스킬 쿨타임
+    if (cd > 0) { ctx.fillStyle = 'rgba(10,8,16,0.7)'; ctx.fillRect(x, y, 18, Math.round(18 * cd)); }
   }
 }
 
