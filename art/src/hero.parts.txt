@@ -1,30 +1,28 @@
-; 남주 부위 — 오른쪽을 보는 옆모습. 프레임 32×32, 발끝 y=30
-; 머리카락 (후드 밖으로 앞머리만 보임)
+; 남주 부위 — 오른쪽을 보는 옆모습. 프레임 40×40, 발끝 y=38
+; 망토형 후드 (색은 이 다섯 줄만 바꾸면 전체가 바뀜)
+M 5c4334
+m 422f25
+n 2b1f19
+W 7d5e4a
+w a8866c
+; 앞머리
 H 2b2438
 h 4a3f62
-j 75689a
-J b0a4d0
 ; 피부, 눈
 S f6d2b4
 s dca488
 t a8705e
 # 1a1426
-; 목도리 (포인트 색)
-R c83c3c
-r 8e2834
-x 5a1a2a
-q f2705a
-; 코트
-C 3c4c70
-c 2a3654
-d 1c2440
-k 5c7098
-K 92a6c8
-; 셔츠, 벨트
-I e6dccb
-i aca290
-B 5c3c2a
-b e6be64
+; 망토 안 옷 (짙은 회색 튜닉)
+C 3c3a42
+c 2a2830
+d 1c1a20
+k 56535e
+K 7a7684
+I c8c0b0
+i 8e887e
+B 4e3426
+b c8a050
 ; 바지, 부츠
 P 34304a
 p 22202f
@@ -32,58 +30,16 @@ z 16141f
 O 7a4e34
 o 4e3022
 u a26c48
-; 뒤쪽 팔다리는 한 단계 어둡게
 @tone back P>p p>z O>o u>o o>z C>c k>c K>c c>d S>s s>t
 === head
-....dcCk..
-..dcCCCkK.
-.dcCCCCCkK
-ddcCCCChhK
-.dcCCChhSS
-..dcChsS#S
-...dcsSSSs
-....dtss..
-=== scarf
-qRRRr
-rRRxr
-=== scarf_tail_idle
-.rRR
-rRq.
-rR..
-.r..
-.x..
-..x.
-=== scarf_tail_idle2
-.rRR
-rRq.
-.rR.
-.r..
-..x.
-..x.
-=== scarf_tail_run
-.......rRRR
-..qRRRRRr..
-rrxx.......
-=== scarf_tail_run2
-......rRRRR
-.qRRRRr....
-x..........
-=== scarf_tail_down
-RR
-Rq
-rR
-rR
-.r
-.x
-.x
-=== scarf_tail_up
-x..
-rx.
-.rR
-.rR
-.Rq
-..R
-..R
+....nmMW..
+..nmMMMWw.
+.nmMMMMMWw
+nnmMMMMhhw
+.nmMMMhhSS
+..nmMhsS#S
+...nmsSSSs
+....ntss..
 === torso
 cCCkK
 cCIkK
@@ -92,17 +48,6 @@ dBbBk
 cCCkK
 dCCkK
 dcCck
-=== coat_tail
-dcCC
-dcCk
-dc.k
-d..k
-d...
-=== coat_tail_run
-...dcCCk
-.ddcCCk.
-dd.cc...
-d.......
 === arm_down
 kK
 CK
@@ -194,3 +139,51 @@ PP.
 OO.
 Ou.
 OOO
+=== mantle
+mMMMWw
+nmMMWw
+.nmMW.
+..nm..
+=== cape
+..nmMW
+.nmMMW
+.nmMMW
+nmMMMW
+nmMMMW
+nmMMMMW
+nmmMMMW
+nm.mMMW
+n..mMW.
+n...mW.
+=== cape2
+..nmMW
+.nmMMW
+.nmMMW
+nmMMMW
+nmMMMW
+nmMMMMW
+nmmMMMW
+nmmMMW.
+.n.mMW.
+.n..mW.
+=== cape_run
+.....nmMMW
+...nnmMMMW
+.nnmMMMMW.
+nmmMMMW...
+nm.mW.....
+n.........
+=== cape_run2
+......nmMW
+..nnnmMMMW
+nnmmMMMMW.
+.nmMMW....
+n.mW......
+=== cape_up
+n.....
+nm....
+.nm...
+.nmM..
+..nmMW
+..nmMW
+...mMW
