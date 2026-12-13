@@ -590,12 +590,20 @@ yLLLTLY
 BBbBUUB
 .jJJJl.
 === leg_ball
-.JJJJJj.
+....JJl.
+..JJJJJl
 JJJJJJJj
-..FFFJj.
-.FEFf...
-GFFf....
-GG......
+jj...FFf
+.....FEf
+....FFf.
+....GGG.
+=== leg_kneel
+JJJj....
+.JJJj...
+..JJJj..
+...JJJj.
+FFfJJJJj
+GGG.....
 === mantle_sway
 ..nmMMWw
 .nmMMMWw
