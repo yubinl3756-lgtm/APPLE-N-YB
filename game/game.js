@@ -19,8 +19,8 @@ addEventListener('resize', resize); resize();
 
 // ───────── 입력
 const keys = {}, pressed = {};
-const KEYMAP = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down',
-  KeyZ: 'jump', Space: 'jump', KeyX: 'attack', KeyC: 'dash', KeyA: 'swap', ShiftLeft: 'walk', ShiftRight: 'walk' };
+const KEYMAP = { KeyA: 'left', KeyD: 'right', KeyS: 'down', KeyW: 'jump', Space: 'dash',
+  KeyF: 'skill', KeyQ: 'swap', ShiftLeft: 'walk', ShiftRight: 'walk' };
 addEventListener('keydown', e => {
   const k = KEYMAP[e.code]; if (!k) return;
   e.preventDefault();
@@ -28,6 +28,12 @@ addEventListener('keydown', e => {
   keys[k] = true;
 });
 addEventListener('keyup', e => { const k = KEYMAP[e.code]; if (k) keys[k] = false; });
+// 마우스: 좌클릭 평타, 우클릭 스킬
+const MOUSE = { 0: 'attack', 2: 'skill' };
+cv.addEventListener('mousedown', e => { const k = MOUSE[e.button]; if (!k) return; e.preventDefault(); if (!keys[k]) pressed[k] = true; keys[k] = true; });
+addEventListener('mouseup', e => { const k = MOUSE[e.button]; if (k) keys[k] = false; });
+cv.addEventListener('contextmenu', e => e.preventDefault());
+addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 
 // ───────── 랜덤 (매번 같은 맵이 나오게)
 function rng(seed) { return () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
@@ -301,7 +307,8 @@ const bolts = [];
 function updatePlayer(dt) {
   const ax = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
   P.dashCD -= dt; P.boltCD -= dt; P.inv -= dt; P.stateT += dt; P.coyote -= dt; P.landT -= dt;
-  P.dropping = keys.down && keys.jump;
+  if (pressed.down && P.onGround) P.dropT = 0.25;   // S: 발판 아래로
+  P.dropT = (P.dropT || 0) - dt; P.dropping = P.dropT > 0;
 
   if (P.state === 'dead') {
     P.vx *= 0.9; P.vy += G * dt; moveBody(P, dt); P.anim.update(dt);
@@ -321,18 +328,18 @@ function updatePlayer(dt) {
     setState('dash', 'dash'); P.dashCD = 0.55; if (!P.onGround) P.airDashUsed = true;
     dust(P.x, P.y, P.face, 8);
   }
-  // 공격
-  if (pressed.attack) {
-    if (P.weapon === 'sword') {
-      if (P.state === 'attack' && P.anim.frame >= 1 && P.combo < 3) P.queued = true;
-      else if (free && P.onGround) { P.combo = 1; startAttack('attack1'); }
-      else if (free && !P.onGround) startAttack('air_attack');
-    } else if (P.boltCD <= 0 && (free || P.state === 'swap')) {
-      setState('cast', 'staff_bolt'); P.boltCD = BOLT_CD; P.boltFired = false;
-    }
+  // 평타 (좌클릭): 칼만. 스태프는 평타 없음
+  if (pressed.attack && P.weapon === 'sword') {
+    if (P.state === 'attack' && P.anim.frame >= 1 && P.combo < 3) P.queued = true;
+    else if (free && P.onGround) { P.combo = 1; startAttack('attack1'); }
+    else if (free && !P.onGround) startAttack('air_attack');
+  }
+  // 스킬 (F, 우클릭): 스태프 마력탄. 칼 스킬은 아직 없음
+  if (pressed.skill && P.weapon === 'staff' && P.boltCD <= 0 && (free || P.state === 'swap')) {
+    setState('cast', 'staff_bolt'); P.boltCD = BOLT_CD; P.boltFired = false;
   }
   // 점프
-  if (pressed.jump && !keys.down && ['move', 'attack', 'cast', 'swap', 'airattack'].includes(P.state)) {
+  if (pressed.jump && ['move', 'attack', 'cast', 'swap', 'airattack'].includes(P.state)) {
     if (P.onGround || P.coyote > 0) { P.vy = -JUMP; P.coyote = 0; setState('move'); P.anim.play('jump', false, true); dust(P.x, P.y, 0, 5); }
     else if (!P.djUsed && P.state !== 'airattack') { P.vy = -DJUMP; P.djUsed = true; setState('move'); P.anim.play('double_jump', false, true); P.dj = true; spark(P.x, P.y - 4, 6, '#c8c2d4', 50, 0.25); }
   }
