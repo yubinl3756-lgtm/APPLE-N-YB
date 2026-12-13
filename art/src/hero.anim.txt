@@ -204,10 +204,10 @@ arm_back 20 33 back
 leg_tuck 17 37 back
 leg_fwd 21 35
 torso_lean 19 30
-mantle_lean 20 30
-head 20 22
+mantle_lean 19 30
+head 18 21
 arm_low_back 20 32
-frame 70
+frame 80
 cape_up 13 15
 arm_upback 16 21 back
 leg_pass 19 35 back
@@ -216,46 +216,57 @@ torso 20 25
 mantle_fly1 11 25
 head 16 16
 arm_up 24 18
-frame 55 rot=0
+frame 120
+cape_up 13 16
+arm_upback 16 22 back
+leg_tuck 18 34 back
+leg_fwd 21 34
+torso 20 26
+mantle_fly2 11 26
+head 16 17
+arm_fwd 25 29
+
+anim double_jump 12
+frame 50 rot=0
 spin_trail 12 19
-cape2 17 27
-arm_back 22 29 back
-leg_tuck 19 33 back
-leg_tuck 21 33
-torso_lean 18 26
-mantle_lean 18 26
-head 18 18
-arm_down 25 28
-frame 55 rot=90
+cape2 16 24
+arm_back 19 28 back
+leg_ball 19 31 back
+torso_ball 18 27
+mantle 16 26
+leg_ball 21 30
+head 18 19
+arm_extend 22 30
+frame 50 rot=90
 spin_trail 12 19
-cape2 17 27
-arm_back 22 29 back
-leg_tuck 19 33 back
-leg_tuck 21 33
-torso_lean 18 26
-mantle_lean 18 26
-head 18 18
-arm_down 25 28
-frame 55 rot=180
+cape2 16 24
+arm_back 19 28 back
+leg_ball 19 31 back
+torso_ball 18 27
+mantle 16 26
+leg_ball 21 30
+head 18 19
+arm_extend 22 30
+frame 50 rot=180
 spin_trail 12 19
-cape2 17 27
-arm_back 22 29 back
-leg_tuck 19 33 back
-leg_tuck 21 33
-torso_lean 18 26
-mantle_lean 18 26
-head 18 18
-arm_down 25 28
-frame 55 rot=270
+cape2 16 24
+arm_back 19 28 back
+leg_ball 19 31 back
+torso_ball 18 27
+mantle 16 26
+leg_ball 21 30
+head 18 19
+arm_extend 22 30
+frame 50 rot=270
 spin_trail 12 19
-cape2 17 27
-arm_back 22 29 back
-leg_tuck 19 33 back
-leg_tuck 21 33
-torso_lean 18 26
-mantle_lean 18 26
-head 18 18
-arm_down 25 28
+cape2 16 24
+arm_back 19 28 back
+leg_ball 19 31 back
+torso_ball 18 27
+mantle 16 26
+leg_ball 21 30
+head 18 19
+arm_extend 22 30
 frame 90
 cape_up 13 17
 arm_upback 16 23 back
