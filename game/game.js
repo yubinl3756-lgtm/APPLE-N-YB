@@ -320,10 +320,10 @@ const P = { x: 6 * TILE, y: 13 * TILE, vx: 0, vy: 0, w: 10, h: 26, face: 1, onGr
   landT: 0, fallV: 0, deadT: 0, stateT: 0 };
 const BOLT_CD = 1.2, SLASH_CD = 5;
 const SWORD = { // 칼 판정: 몸 앞쪽 박스, 활성 프레임, 피해, 내딛는 속도
-  attack1: { frames: [1, 2], box: [0, -30, 36, -6], dmg: 1, lunge: 150 },   // 가로 베기: 앞으로 길게
-  attack2: { frames: [1, 2], box: [0, -26, 36, 2], dmg: 1, lunge: 150 },
-  attack3: { frames: [1, 2], box: [0, -38, 34, 2], dmg: 2, lunge: 200 },
-  air_attack: { frames: [1, 2], box: [0, -32, 36, -4], dmg: 1, lunge: 0 },
+  attack1: { frames: [1, 2, 3], box: [0, -30, 36, -6], dmg: 1, lunge: 120 },   // 가로 베기: 앞으로 길게
+  attack2: { frames: [1, 2, 3], box: [0, -26, 36, 2], dmg: 1, lunge: 120 },
+  attack3: { frames: [1, 2, 3], box: [0, -38, 34, 2], dmg: 2, lunge: 160 },
+  air_attack: { frames: [1, 2, 3], box: [0, -32, 36, -4], dmg: 1, lunge: 0 },
 };
 function setState(s, anim, loop = false) { P.state = s; P.stateT = 0; if (anim) P.anim.play(anim, loop, true); }
 function startAttack(name) { setState(name === 'air_attack' ? 'airattack' : 'attack', name); P.atk = name; P.hits = new Set(); P.queued = false; }
@@ -393,12 +393,12 @@ function updatePlayer(dt) {
     }
     case 'attack': case 'airattack': {
       const s = SWORD[P.atk];
-      if (P.state === 'attack') P.vx = s.frames.includes(P.anim.frame) && P.anim.frame === 1 ? P.face * s.lunge : P.vx * 0.75;
+      if (P.state === 'attack') P.vx = P.anim.frame === 1 || P.anim.frame === 2 ? P.face * s.lunge : P.vx * 0.75;
       else { P.vx += Math.max(-900 * dt, Math.min(900 * dt, ax * RUN - P.vx)); }
       if (s.frames.includes(P.anim.frame)) swordHit(s);
       if (P.state === 'airattack' && P.onGround) { setState('move'); break; }
       const next = (P.combo >= 1 && P.combo < 3) || (P.combo === 0 && P.queued);
-      if (P.anim.done || (next && P.anim.frame >= 3)) {
+      if (P.anim.done || (next && P.anim.frame >= SP.hero.anims[P.atk].ms.length - 1)) {   // 마무리 자세는 건너뜀
         if (P.combo >= 1 && P.combo < 3) { P.combo++; if (ax) P.face = ax; startAttack('attack' + P.combo); }
         else if (P.combo === 0 && P.queued) { P.bidx ^= 1; if (ax) P.face = ax; startAttack(P.bidx ? 'attack2' : 'attack1'); }
         else setState('move');
@@ -438,7 +438,7 @@ function updatePlayer(dt) {
   if (P.state === 'move') {
     if (P.onGround) {
       if (P.landT > 0 && !ax) P.anim.play('land', false);
-      else if (Math.abs(P.vx) > 8) P.anim.play(keys.walk ? 'walk' : 'run');
+      else if (Math.abs(P.vx) > 8 && ax) P.anim.play(keys.walk ? 'walk' : 'run');
       else P.anim.play('idle');
     } else if (P.dj && !(P.anim.name === 'double_jump' && P.anim.done)) P.anim.play('double_jump', false);
     else if (P.vy < -20 && !P.dj) P.anim.play('jump', false);
