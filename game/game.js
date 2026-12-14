@@ -1,4 +1,4 @@
-// 시험 맵: 남주 조작(이동, 점프, 2단 점프, 대시, 칼 3타, 공중 베기, 무기 교체, 마력탄)과 구울을 돌려보는 용도.
+// 시험 맵: 남주 조작(이동, 점프, 2단 점프, 칼 3타, 공중 베기, 무기 교체, 마력탄)과 구울을 돌려보는 용도.
 // 장소 설정은 아직 없음. 화면은 480×270 픽셀로 그린 뒤 정수배로 키운다.
 'use strict';
 
@@ -22,7 +22,7 @@ addEventListener('resize', resize); resize();
 
 // ───────── 입력
 const keys = {}, pressed = {};
-const KEYMAP = { KeyA: 'left', KeyD: 'right', KeyS: 'down', KeyW: 'jump', Space: 'dash',
+const KEYMAP = { KeyA: 'left', KeyD: 'right', KeyS: 'down', KeyW: 'jump',
   KeyF: 'skill', KeyQ: 'swap', KeyR: 'restart', ShiftLeft: 'walk', ShiftRight: 'walk' };
 addEventListener('keydown', e => {
   const k = KEYMAP[e.code]; if (!k) return;
@@ -313,10 +313,10 @@ const overlap = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.
 const bodyBox = b => ({ x0: b.x - b.w / 2, x1: b.x + b.w / 2, y0: b.y - b.h, y1: b.y });
 
 // ───────── 남주
-const G = 900, RUN = 112, WALK = 46, JUMP = 300, DJUMP = 275, DASH = 270;
+const G = 900, RUN = 112, WALK = 46, JUMP = 300, DJUMP = 275;
 const P = { x: 6 * TILE, y: 13 * TILE, vx: 0, vy: 0, w: 10, h: 26, face: 1, onGround: false,
   hp: 5, maxHp: 5, weapon: 'sword', state: 'move', anim: new Anim('hero'),
-  coyote: 0, djUsed: false, airDashUsed: false, dashCD: 0, boltCD: 0, slashCD: 0, inv: 0, combo: 0, queued: false, hits: new Set(),
+  coyote: 0, djUsed: false, boltCD: 0, slashCD: 0, inv: 0, combo: 0, queued: false, hits: new Set(),
   landT: 0, fallV: 0, deadT: 0, stateT: 0 };
 const BOLT_CD = 1.2, SLASH_CD = 5;
 const SWORD = { // 칼 판정: 몸 앞쪽 박스, 활성 프레임, 피해, 내딛는 속도
@@ -331,7 +331,7 @@ function startAttack(name) { setState(name === 'air_attack' ? 'airattack' : 'att
 const bolts = [];
 function updatePlayer(dt) {
   const ax = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
-  P.dashCD -= dt; P.boltCD -= dt; P.slashCD -= dt; P.inv -= dt; P.stateT += dt; P.coyote -= dt; P.landT -= dt;
+  P.boltCD -= dt; P.slashCD -= dt; P.inv -= dt; P.stateT += dt; P.coyote -= dt; P.landT -= dt;
   if (pressed.down && P.onGround) P.dropT = 0.25;   // S: 발판 아래로
   P.dropT = (P.dropT || 0) - dt; P.dropping = P.dropT > 0;
 
@@ -346,12 +346,6 @@ function updatePlayer(dt) {
     P.weapon = P.weapon === 'sword' ? 'staff' : 'sword';
     spark(P.x + P.face * 6, P.y - 26, 10, '#9ccfff', 60, 0.3);
     if (P.onGround) setState('swap', P.weapon === 'staff' ? 'swap_to_staff' : 'swap_to_sword');
-  }
-  // 대시
-  if (pressed.dash && P.dashCD <= 0 && (P.onGround || !P.airDashUsed) && ['move', 'attack', 'airattack', 'cast', 'swap'].includes(P.state)) {
-    if (ax) P.face = ax;
-    setState('dash', 'dash'); P.dashCD = 0.55; if (!P.onGround) P.airDashUsed = true;
-    dust(P.x, P.y, P.face, 8);
   }
   // 평타 (좌클릭): 칼 한 번 베기 / 공중 베기. 스태프는 평타 없음
   // 연타하면 1타 ↔ 2타가 계속 이어짐
@@ -382,13 +376,6 @@ function updatePlayer(dt) {
       const target = ax * sp, acc = P.onGround ? 1400 : 900;
       P.vx += Math.max(-acc * dt, Math.min(acc * dt, target - P.vx));
       if (ax) P.face = ax;
-      break;
-    }
-    case 'dash': {
-      grav = false; P.vy = 0;
-      P.vx = P.stateT < 0.19 ? P.face * DASH : P.vx * 0.8;
-      if (P.stateT < 0.19 && Math.random() < 0.6) fx.push({ ghost: true, x: P.x, y: P.y, face: P.face, frame: P.anim.frame, life: 0.16, max: 0.16 });
-      if (P.anim.done || P.stateT > 0.3) setState('move');
       break;
     }
     case 'attack': case 'airattack': {
@@ -430,7 +417,7 @@ function updatePlayer(dt) {
   const wasGround = P.onGround, vyBefore = P.vy;
   moveBody(P, dt);
   if (P.onGround) {
-    P.coyote = 0.08; P.djUsed = false; P.airDashUsed = false; P.dj = false;
+    P.coyote = 0.08; P.djUsed = false; P.dj = false;
     if (!wasGround && vyBefore > 200) { P.landT = 0.17; dust(P.x, P.y, 1, 4); dust(P.x, P.y, -1, 4); }
   }
 
@@ -524,7 +511,7 @@ function updateGhoul(g, dt) {
       g.vx = g.anim.frame === 1 ? g.face * 90 : g.vx * 0.8;
       if (!g.hitDone && (g.anim.frame === 1 || g.anim.frame === 2)) {
         const box = g.face > 0 ? { x0: g.x, x1: g.x + 24, y0: g.y - 22, y1: g.y - 2 } : { x0: g.x - 24, x1: g.x, y0: g.y - 22, y1: g.y - 2 };
-        if (overlap(box, bodyBox(P)) && P.state !== 'dash') { hurtPlayer(g.face); g.hitDone = true; }
+        if (overlap(box, bodyBox(P))) { hurtPlayer(g.face); g.hitDone = true; }
       }
       if (g.anim.done) { g.state = 'idle'; g.cd = 1.0 + Math.random() * 0.5; }
       break;
@@ -533,7 +520,7 @@ function updateGhoul(g, dt) {
     case 'death': g.vx *= g.onGround ? 0.9 : 0.985; if (g.anim.done) g.gone += dt; break;
   }
   // 몸에 닿아도 피해
-  if (!g.dead && P.state !== 'dash' && overlap(bodyBox(g), bodyBox(P))) hurtPlayer(Math.sign(P.x - g.x) || 1);
+  if (!g.dead && overlap(bodyBox(g), bodyBox(P))) hurtPlayer(Math.sign(P.x - g.x) || 1);
   g.vy = Math.min(g.vy + G * dt, 420);
   moveBody(g, dt);
   g.anim.update(dt);
@@ -619,11 +606,6 @@ function drawFX(dt) {
   for (let i = fx.length - 1; i >= 0; i--) {
     const p = fx[i]; p.life -= dt;
     if (p.life <= 0) { fx.splice(i, 1); continue; }
-    if (p.ghost) {   // 대시 잔상
-      ctx.save(); ctx.globalAlpha = 0.3 * p.life / p.max;
-      const a = new Anim('hero'); a.play('dash'); a.frame = p.frame; a.draw(p.x - cam.x, p.y - cam.y, p.face < 0, 1); ctx.restore();
-      continue;
-    }
     if (p.flash) {
       const k = p.life / p.max, x = Math.round(p.x - cam.x), y = Math.round(p.y - cam.y), L = Math.round((6 + 10 * (1 - k)) * p.power);
       ctx.fillStyle = p.col; ctx.globalAlpha = Math.min(1, k * 1.6);
