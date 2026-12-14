@@ -313,7 +313,8 @@ const overlap = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.
 const bodyBox = b => ({ x0: b.x - b.w / 2, x1: b.x + b.w / 2, y0: b.y - b.h, y1: b.y });
 
 // ───────── 남주
-const G = 900, RUN = 112, WALK = 46, JUMP = 300, DJUMP = 275;
+const G = 900, RUN = 112, WALK = 46, RAMP_T = 0.8,   // RAMP_T: 걷기에서 최고 속도까지 걸리는 시간
+      JUMP = 300, DJUMP = 275;
 const P = { x: 6 * TILE, y: 13 * TILE, vx: 0, vy: 0, w: 10, h: 26, face: 1, onGround: false,
   hp: 5, maxHp: 5, weapon: 'sword', state: 'move', anim: new Anim('hero'),
   coyote: 0, djUsed: false, boltCD: 0, slashCD: 0, inv: 0, combo: 0, queued: false, hits: new Set(),
@@ -372,7 +373,11 @@ function updatePlayer(dt) {
   let grav = true;
   switch (P.state) {
     case 'move': {
-      const sp = keys.walk ? WALK : RUN;
+      // 처음엔 걷는 속도로 시작해 계속 누르면 점점 빨라짐 (최고 RUN까지)
+      if (!ax || ax !== P.moveDir) P.moveT = 0;
+      else P.moveT += dt;
+      P.moveDir = ax;
+      const ramp = Math.min(1, P.moveT / RAMP_T), sp = keys.walk ? WALK : WALK + (RUN - WALK) * ramp * ramp;
       const target = ax * sp, acc = P.onGround ? 1400 : 900;
       P.vx += Math.max(-acc * dt, Math.min(acc * dt, target - P.vx));
       if (ax) P.face = ax;
@@ -425,7 +430,7 @@ function updatePlayer(dt) {
   if (P.state === 'move') {
     if (P.onGround) {
       if (P.landT > 0 && !ax) P.anim.play('land', false);
-      else if (Math.abs(P.vx) > 8 && ax) P.anim.play(keys.walk ? 'walk' : 'run');
+      else if (Math.abs(P.vx) > 8 && ax) P.anim.play(Math.abs(P.vx) < 72 ? 'walk' : 'run');
       else P.anim.play('idle');
     } else if (P.dj && !(P.anim.name === 'double_jump' && P.anim.done)) P.anim.play('double_jump', false);
     else if (P.vy < -20 && !P.dj) P.anim.play('jump', false);
