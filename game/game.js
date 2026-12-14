@@ -9,8 +9,11 @@ const ART = '../art/characters/';
 
 // ───────── 화면 크기
 let SCALE = 2;
+const TOUCH = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;   // 휴대폰·태블릿
+if (TOUCH) document.body.classList.add('touch');
 function resize() {
-  SCALE = Math.max(1, Math.floor(Math.min(innerWidth / W, (innerHeight - 40) / H)));
+  const fit = Math.min(innerWidth / W, (innerHeight - (TOUCH ? 0 : 40)) / H);
+  SCALE = fit >= 2 || !TOUCH ? Math.max(1, Math.floor(fit)) : fit;   // 작은 화면에서는 꽉 채움
   cv.width = W; cv.height = H;
   cv.style.width = W * SCALE + 'px'; cv.style.height = H * SCALE + 'px';
   ctx.imageSmoothingEnabled = false;
@@ -30,7 +33,7 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => { const k = KEYMAP[e.code]; if (k) keys[k] = false; });
 // 마우스: 좌클릭 평타, 우클릭 스킬
 const MOUSE = { 0: 'attack', 2: 'skill' };
-cv.addEventListener('mousedown', e => { const k = MOUSE[e.button]; if (!k) return; e.preventDefault(); if (!keys[k]) pressed[k] = true; keys[k] = true; });
+cv.addEventListener('mousedown', e => { const k = MOUSE[e.button]; if (!k || TOUCH) return; e.preventDefault(); if (!keys[k]) pressed[k] = true; keys[k] = true; });
 addEventListener('mouseup', e => { const k = MOUSE[e.button]; if (k) keys[k] = false; });
 cv.addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
@@ -662,7 +665,7 @@ function drawUI() {
   // 무기 칸 (칼 / 스태프) + 마력탄 쿨타임
   const slots = [['sword', 12], ['staff', 34]];
   for (const [w, x] of slots) {
-    const on = P.weapon === w, y = H - 30;
+    const on = P.weapon === w, y = TOUCH ? 26 : H - 30;   // 휴대폰은 왼쪽 아래에 조이스틱이 있어서 위로
     ctx.fillStyle = on ? '#e8e2f0' : '#2a2532'; ctx.fillRect(x - 1, y - 1, 20, 20);
     ctx.fillStyle = '#121018'; ctx.fillRect(x, y, 18, 18);
     if (w === 'sword') { ctx.fillStyle = '#e4e8f0'; for (let k = 0; k < 9; k++) ctx.fillRect(x + 4 + k, y + 13 - k, 2, 1); ctx.fillStyle = '#b0904a'; ctx.fillRect(x + 3, y + 11, 4, 1); ctx.fillRect(x + 5, y + 9, 1, 4); }
@@ -711,7 +714,7 @@ function frame(now) {
     ctx.fillStyle = `rgba(6,5,10,${Math.min(0.75, reachT)})`; ctx.fillRect(0, 0, W, H);
     ctx.globalAlpha = Math.min(1, reachT); ctx.textAlign = 'center'; ctx.fillStyle = '#e8e2f0';
     ctx.font = 'bold 20px serif'; ctx.fillText('도착', W / 2, H / 2 - 6);
-    ctx.font = '10px sans-serif'; ctx.fillStyle = '#9a93a8'; ctx.fillText('R 키를 누르면 처음부터', W / 2, H / 2 + 14);
+    ctx.font = '10px sans-serif'; ctx.fillStyle = '#9a93a8'; ctx.fillText(TOUCH ? '화면을 누르면 처음부터' : 'R 키를 누르면 처음부터', W / 2, H / 2 + 14);
     ctx.globalAlpha = 1; ctx.textAlign = 'left';
   }
   requestAnimationFrame(frame);

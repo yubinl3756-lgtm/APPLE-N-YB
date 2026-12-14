@@ -2,6 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>시험 맵</title>
 <style>
   html, body { margin: 0; height: 100%; background: #0b0a10; color: #8d879a; font-family: sans-serif; }
@@ -9,6 +12,26 @@
   canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
   #keys { font-size: 13px; padding: 8px 0 0; letter-spacing: .02em; }
   #keys b { color: #d8d2e4; font-weight: 600; }
+  /* 휴대폰 */
+  #pad, #rotate { display: none; }
+  body.touch { overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  body.touch #keys { display: none; }
+  body.touch #pad { display: block; position: fixed; inset: 0; pointer-events: none; }
+  #pad > * { pointer-events: auto; position: absolute; touch-action: none; }
+  #stick { left: max(18px, env(safe-area-inset-left)); bottom: 18px; width: 132px; height: 132px; border-radius: 50%;
+    background: rgba(232,226,240,.06); border: 2px solid rgba(232,226,240,.18); }
+  #knob { position: absolute; left: 39px; top: 39px; width: 50px; height: 50px; border-radius: 50%;
+    background: rgba(232,226,240,.22); border: 2px solid rgba(232,226,240,.35); pointer-events: none; }
+  .btn { border-radius: 50%; background: rgba(232,226,240,.08); border: 2px solid rgba(232,226,240,.25);
+    color: rgba(232,226,240,.75); font: 600 13px sans-serif; display: flex; align-items: center; justify-content: center; }
+  .btn.on { background: rgba(232,226,240,.3); }
+  #b-atk  { right: max(20px, env(safe-area-inset-right)); bottom: 22px; width: 76px; height: 76px; font-size: 15px; }
+  #b-jump { right: calc(max(20px, env(safe-area-inset-right)) + 88px); bottom: 14px; width: 64px; height: 64px; }
+  #b-skill{ right: calc(max(20px, env(safe-area-inset-right)) + 8px); bottom: 110px; width: 60px; height: 60px; }
+  #b-dash { right: calc(max(20px, env(safe-area-inset-right)) + 82px); bottom: 90px; width: 56px; height: 56px; }
+  #b-swap { right: max(20px, env(safe-area-inset-right)); top: 14px; width: 50px; height: 50px; font-size: 12px; border-radius: 12px; }
+  @media (orientation: portrait) { body.touch #rotate { display: flex; position: fixed; inset: 0; background: #0b0a10; color: #d8d2e4;
+    align-items: center; justify-content: center; font-size: 17px; z-index: 9; } }
 </style>
 </head>
 <body>
@@ -17,7 +40,17 @@
   <b>A D</b> 이동 · <b>Shift</b> 누른 채로 걷기 · <b>W</b> 점프 (공중에서 한 번 더: 2단 점프) · <b>S</b> 발판 아래로 · <b>Space</b> 대시 ·
   <b>좌클릭</b> 평타 (칼: 한 번 베기, 공중 베기) · <b>F / 우클릭</b> 스킬 (칼: 3연베기 / 스태프: 마력탄) · <b>Q</b> 무기 교체 · 맵 오른쪽 끝 빛기둥이 도착 지점
 </div>
+<div id="pad">
+  <div id="stick"><div id="knob"></div></div>
+  <div class="btn" id="b-atk" data-k="attack">평타</div>
+  <div class="btn" id="b-jump" data-k="jump">점프</div>
+  <div class="btn" id="b-skill" data-k="skill">스킬</div>
+  <div class="btn" id="b-dash" data-k="dash">대시</div>
+  <div class="btn" id="b-swap" data-k="swap">교체</div>
+</div>
+<div id="rotate">화면을 가로로 돌려 주세요</div>
 <script src="../art/characters/sprites.js"></script>
 <script src="game.js"></script>
+<script src="touch.js"></script>
 </body>
 </html>
