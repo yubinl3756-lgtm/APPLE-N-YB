@@ -320,10 +320,10 @@ const P = { x: 6 * TILE, y: 13 * TILE, vx: 0, vy: 0, w: 10, h: 26, face: 1, onGr
   landT: 0, fallV: 0, deadT: 0, stateT: 0 };
 const BOLT_CD = 1.2, SLASH_CD = 5;
 const SWORD = { // 칼 판정: 몸 앞쪽 박스, 활성 프레임, 피해, 내딛는 속도
-  attack1: { frames: [1, 2], box: [2, -30, 30, -2], dmg: 1, lunge: 150 },
-  attack2: { frames: [1, 2], box: [0, -36, 28, 0], dmg: 1, lunge: 150 },
+  attack1: { frames: [1, 2], box: [0, -30, 36, -6], dmg: 1, lunge: 150 },   // 가로 베기: 앞으로 길게
+  attack2: { frames: [1, 2], box: [0, -26, 36, 2], dmg: 1, lunge: 150 },
   attack3: { frames: [1, 2], box: [0, -38, 34, 2], dmg: 2, lunge: 200 },
-  air_attack: { frames: [1, 2], box: [0, -32, 30, 0], dmg: 1, lunge: 0 },
+  air_attack: { frames: [1, 2], box: [0, -32, 36, -4], dmg: 1, lunge: 0 },
 };
 function setState(s, anim, loop = false) { P.state = s; P.stateT = 0; if (anim) P.anim.play(anim, loop, true); }
 function startAttack(name) { setState(name === 'air_attack' ? 'airattack' : 'attack', name); P.atk = name; P.hits = new Set(); P.queued = false; }
@@ -632,7 +632,7 @@ function drawFX(dt) {
       if (k > 0.5) ctx.fillRect(x - 1, y - 1, 3, 3);
       // 베인 줄: 칼 지나간 방향으로 길게
       ctx.globalAlpha = k; ctx.fillStyle = '#ffffff';
-      for (let d = -14 * p.power; d < 14 * p.power; d++) ctx.fillRect(Math.round(x + d), Math.round(y - d * 0.35 * p.dir), 1, 1);
+      for (let d = -14 * p.power; d < 14 * p.power; d++) ctx.fillRect(Math.round(x + d), Math.round(y - d * 0.12 * p.dir), 1, 1);
       ctx.globalAlpha = 1; continue;
     }
     p.x += p.vx * dt; p.y += p.vy * dt; if (p.g) p.vy += p.g * dt;

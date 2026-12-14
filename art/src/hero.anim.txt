@@ -73,10 +73,11 @@ leg_stand 21 35 back
 leg_fwd 22 35
 torso_lean 19 29
 mantle_lean 19 29
-sword_nw 11 12
-arm_raise 21 22
 head 18 20
+sword_w 7 30
+arm_pull 17 31
 frame 50
+smearH1 5 23
 cape_run 10 28
 arm_back 25 31 back
 leg_back 19 35 back
@@ -84,10 +85,10 @@ leg_fwd 23 35
 torso_lean 23 29
 mantle_fly1 18 29
 head 22 20
-smear1 15 13
 sword_e 33 30
 arm_extend 29 31
 frame 70
+smearH1f 21 23
 cape_run2 10 27
 arm_back 25 31 back
 leg_back 19 35 back
@@ -95,9 +96,8 @@ leg_fwd 23 35
 torso_lean 23 29
 mantle_fly2 18 29
 head 22 20
-smear1f 32 13
-sword_se 32 33
-arm_low 29 30
+sword_e 33 30
+arm_extend 29 31
 frame 90
 cape2 21 29
 arm_back 24 31 back
@@ -121,37 +121,37 @@ head 20 21
 sword_sw 11 35
 arm_low_back 21 32
 frame 50
-cape_run 11 27
-arm_back 26 30 back
+smearH2 6 31
+cape_run 11 28
+arm_back 26 31 back
 leg_back 19 35 back
 leg_fwd 23 35
-torso_lean 24 28
-mantle_fly1 19 28
-head 23 19
-smear2 31 15
-sword_ne 33 13
-arm_high_fwd 30 23
+torso_lean 24 29
+mantle_fly1 19 29
+head 23 20
+sword_e 33 33
+arm_low 30 30
 frame 70
-cape_run2 11 26
-arm_back 26 30 back
+smearH2f 22 28
+cape_run2 11 27
+arm_back 26 31 back
 leg_back 19 35 back
 leg_fwd 23 35
-torso_lean 24 28
-mantle_fly2 19 28
-sword_n 28 9
-arm_up 29 19
-head 23 19
-smear2f 26 9
+torso_lean 24 29
+mantle_fly2 19 29
+head 23 20
+sword_ne 34 21
+arm_extend 30 31
 frame 90
-cape 22 27
-arm_back 25 30 back
+cape 22 28
+arm_back 25 31 back
 leg_back 19 35 back
 leg_fwd 23 35
-torso_lean 23 28
-mantle_lean 23 28
-sword_n 27 9
-arm_up 28 19
-head 22 19
+torso_lean 23 29
+mantle_lean 23 29
+head 22 20
+sword_e 33 30
+arm_extend 29 31
 
 anim attack3 12
 frame 70
@@ -547,10 +547,11 @@ leg_tuck 18 34 back
 leg_pass 22 33
 torso 20 27
 mantle_fly2 11 27
-sword_nw 11 12
-arm_raise 21 22
 head 16 18
+sword_w 7 30
+arm_pull 17 31
 frame 45
+smearHa 4 23
 cape_run 4 26
 arm_back 20 31 back
 leg_tuck 18 34 back
@@ -558,10 +559,10 @@ leg_pass 22 33
 torso 20 27
 mantle_fly1 11 27
 head 16 18
-smear1 15 13
 sword_e 29 30
 arm_extend 25 31
 frame 60
+smearHaf 19 22
 cape_run2 4 25
 arm_back 20 31 back
 leg_tuck 18 34 back
@@ -569,9 +570,8 @@ leg_pass 22 33
 torso 20 27
 mantle_fly2 11 27
 head 16 18
-smear1f 32 13
-sword_se 28 33
-arm_low 25 30
+sword_e 29 30
+arm_extend 25 31
 frame 80
 cape_up 13 17
 arm_back 20 31 back
