@@ -2,7 +2,7 @@
 // 장소 설정은 아직 없음. 화면은 480×270 픽셀로 그린 뒤 정수배로 키운다.
 'use strict';
 
-const W = 400, H = 225, TILE = 16;
+const W = 320, H = 180, TILE = 16;   // 캐릭터가 크게 보이게 화면을 당김
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const SP = window.SPRITES;
 const ART = '../art/characters/';
@@ -42,7 +42,14 @@ const hash = (x, y) => { let h = (x * 374761393 + y * 668265263) >>> 0; h = (h ^
 // ───────── 스프라이트
 const IMG = {};
 for (const name in SP) { const im = new Image(); im.src = ART + SP[name].sheet; IMG[name] = im; }
-const FEET_X = 30, FEET_Y = 62;   // 64×64 프레임 안에서 발 위치
+const FEET_X = 30, FEET_Y = 62;
+const WHITE = {};
+function whiteSheet(name) {   // 시트를 통째로 하얗게 (맞은 순간 번쩍)
+  if (WHITE[name]) return WHITE[name];
+  const im = IMG[name], c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+  const g = c.getContext('2d'); g.drawImage(im, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+  return WHITE[name] = c;
+}   // 64×64 프레임 안에서 발 위치
 
 class Anim {
   constructor(sheet) { this.sheet = sheet; this.name = null; }
@@ -59,12 +66,13 @@ class Anim {
       if (this.frame >= ms.length) { if (this.loop) this.frame = 0; else { this.frame = ms.length - 1; this.done = true; } }
     }
   }
-  draw(x, y, flip, alpha = 1) {
+  draw(x, y, flip, alpha = 1, white = false) {
     const a = SP[this.sheet].anims[this.name], f = SP[this.sheet].frame;
+    const img = white ? whiteSheet(this.sheet) : IMG[this.sheet];
     ctx.save(); ctx.globalAlpha = alpha;
     const px = Math.round(x), py = Math.round(y);
-    if (flip) { ctx.translate(px, 0); ctx.scale(-1, 1); ctx.drawImage(IMG[this.sheet], this.frame * f, a.row * f, f, f, -(f - FEET_X), py - FEET_Y, f, f); }
-    else ctx.drawImage(IMG[this.sheet], this.frame * f, a.row * f, f, f, px - FEET_X, py - FEET_Y, f, f);
+    if (flip) { ctx.translate(px, 0); ctx.scale(-1, 1); ctx.drawImage(img, this.frame * f, a.row * f, f, f, -(f - FEET_X), py - FEET_Y, f, f); }
+    else ctx.drawImage(img, this.frame * f, a.row * f, f, f, px - FEET_X, py - FEET_Y, f, f);
     ctx.restore();
   }
 }
@@ -235,9 +243,9 @@ function silhouette(w, h, seed, base, amp, col, spikes) {
   return c;
 }
 const BG = [
-  { img: silhouette(960, 270, 3, 150, 3.2, '#1a1726', 0), f: 0.08, y: 0 },
-  { img: silhouette(960, 270, 8, 180, 2.4, '#15121e', 60), f: 0.2, y: 0 },
-  { img: silhouette(960, 270, 21, 205, 1.6, '#100e17', 120), f: 0.38, y: 0 },
+  { img: silhouette(960, H + 60, 3, H * 0.55, 3.2, '#1a1726', 0), f: 0.08, y: 0 },
+  { img: silhouette(960, H + 60, 8, H * 0.68, 2.4, '#15121e', 60), f: 0.2, y: 0 },
+  { img: silhouette(960, H + 60, 21, H * 0.8, 1.6, '#100e17', 120), f: 0.38, y: 0 },
 ];
 // 먼 곳의 부서진 탑
 const TOWER = art([
@@ -259,6 +267,19 @@ function dust(x, y, dir, n = 6) {
     life: 0.35, max: 0.35, col: '#6b6474', g: 40 });
 }
 let shake = 0, hitstop = 0;
+// 맞은 자리: 십자 섬광 + 베인 줄
+function impact(x, y, dir, power, col) {
+  fx.push({ flash: true, x, y, dir, power, col, life: 0.12, max: 0.12 });
+  spark(x, y, Math.round(8 * power), col, 160 * power, 0.2);
+}
+// 구울 몸에서 튀는 저주 빛 조각
+function ichor(x, y, dir, n, power = 1) {
+  for (let i = 0; i < n; i++) {
+    const a = -Math.PI / 2 + dir * (0.3 + Math.random() * 1.1) + (Math.random() - 0.5) * 0.6, v = (70 + Math.random() * 140) * power;
+    fx.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: 420, life: 0.45 + Math.random() * 0.3, max: 0.7,
+      col: Math.random() < 0.35 ? '#d89cff' : Math.random() < 0.6 ? '#9a50d8' : '#3a2a44', sz: Math.random() < 0.5 ? 2 : 1 });
+  }
+}
 
 // ───────── 몸 충돌 (발 기준 x,y / 폭 w / 높이 h)
 function moveBody(b, dt) {
@@ -373,7 +394,8 @@ function updatePlayer(dt) {
       else { P.vx += Math.max(-900 * dt, Math.min(900 * dt, ax * RUN - P.vx)); }
       if (s.frames.includes(P.anim.frame)) swordHit(s);
       if (P.state === 'airattack' && P.onGround) { setState('move'); break; }
-      if (P.anim.done) {
+      const next = (P.combo >= 1 && P.combo < 3) || (P.combo === 0 && P.queued);
+      if (P.anim.done || (next && P.anim.frame >= 3)) {
         if (P.combo >= 1 && P.combo < 3) { P.combo++; if (ax) P.face = ax; startAttack('attack' + P.combo); }
         else if (P.combo === 0 && P.queued) { P.bidx ^= 1; if (ax) P.face = ax; startAttack(P.bidx ? 'attack2' : 'attack1'); }
         else setState('move');
@@ -401,7 +423,7 @@ function updatePlayer(dt) {
       break;
     }
   }
-  if (grav) P.vy = Math.min(P.vy + G * dt, 420);
+  if (grav) P.vy = Math.min(P.vy + G * (P.vy > 0 ? 1.7 : 1) * dt, 480);   // 떨어질 때 더 빨리
   const wasGround = P.onGround, vyBefore = P.vy;
   moveBody(P, dt);
   if (P.onGround) {
@@ -429,9 +451,11 @@ function swordHit(s) {
   for (const g of ghouls) {
     if (g.dead || P.hits.has(g)) continue;
     if (overlap(box, bodyBox(g))) {
-      P.hits.add(g); hurtGhoul(g, s.dmg + (P.combo >= 1 ? 1 : 0), P.face, 130);   // 3연베기(스킬)는 한 대마다 +1
-      hitstop = 0.06; shake = 3;
-      spark(g.x - P.face * 2, g.y - 12, 9, '#ffffff', 140, 0.18);
+      const skill = P.combo >= 1, finisher = skill && P.atk === 'attack3';
+      P.hits.add(g);
+      hurtGhoul(g, s.dmg + (skill ? 1 : 0), P.face, finisher ? 300 : 210, finisher ? -210 : -40);   // 3연베기(스킬)는 한 대마다 +1
+      hitstop = Math.max(hitstop, finisher ? 0.15 : 0.08); shake = Math.max(shake, finisher ? 9 : 4);
+      impact(g.x - P.face * 3, g.y - 11, P.face, finisher ? 1.6 : 1, '#ffffff');
       if (P.state === 'airattack') P.vy = Math.min(P.vy, -60);   // 공중에서 맞히면 살짝 뜸
     }
   }
@@ -466,13 +490,19 @@ function spawnGhouls() {
     g.y = ty * TILE; g.anim.play('idle'); ghouls.push(g);
   }
 }
-function hurtGhoul(g, dmg, dir, kb) {
-  g.hp -= dmg; g.vx = dir * kb; g.face = -dir;
-  if (g.hp <= 0) { g.dead = true; g.state = 'death'; g.anim.play('death', false, true); g.vy = -80; }
+function hurtGhoul(g, dmg, dir, kb, lift = -40) {
+  g.hp -= dmg; g.vx = dir * kb; g.vy = Math.min(g.vy, lift); g.face = -dir; g.flashT = 0.1;
+  ichor(g.x, g.y - 10, dir, 8);
+  if (g.hp <= 0) {   // 죽을 때: 크게 튕겨 나가며 저주 빛이 터짐
+    g.dead = true; g.state = 'death'; g.anim.play('death', false, true);
+    g.vx = dir * Math.max(kb, 230); g.vy = -190;
+    ichor(g.x, g.y - 10, dir, 26, 1.6); impact(g.x, g.y - 11, dir, 2, '#d89cff');
+    hitstop = Math.max(hitstop, 0.12); shake = Math.max(shake, 7);
+  }
   else { g.state = 'hurt'; g.t = 0; g.anim.play('hurt', false, true); }
 }
 function updateGhoul(g, dt) {
-  g.t += dt; g.cd -= dt;
+  g.t += dt; g.cd -= dt; g.flashT = (g.flashT || 0) - dt;
   const dx = P.x - g.x, near = Math.abs(dx) < 150 && Math.abs(P.y - g.y) < 60 && P.state !== 'dead';
   switch (g.state) {
     case 'idle': case 'walk': {
@@ -496,8 +526,8 @@ function updateGhoul(g, dt) {
       if (g.anim.done) { g.state = 'idle'; g.cd = 1.0 + Math.random() * 0.5; }
       break;
     }
-    case 'hurt': g.vx *= 0.85; if (g.anim.done) { g.state = 'idle'; g.cd = Math.max(g.cd, 0.4); } break;
-    case 'death': g.vx *= 0.9; if (g.anim.done) g.gone += dt; break;
+    case 'hurt': g.vx *= g.onGround ? 0.85 : 0.98; if (g.anim.done) { g.state = 'idle'; g.cd = Math.max(g.cd, 0.4); } break;
+    case 'death': g.vx *= g.onGround ? 0.9 : 0.985; if (g.anim.done) g.gone += dt; break;
   }
   // 몸에 닿아도 피해
   if (!g.dead && P.state !== 'dash' && overlap(bodyBox(g), bodyBox(P))) hurtPlayer(Math.sign(P.x - g.x) || 1);
@@ -513,7 +543,7 @@ function updateBolts(dt) {
     if (Math.random() < 0.5) fx.push({ x: b.x - b.face * 6, y: b.y + (Math.random() - 0.5) * 3, vx: -b.face * 10, vy: 0, life: 0.2, max: 0.2, col: '#5f9ee8' });
     const box = { x0: b.x - 5, x1: b.x + 5, y0: b.y - 3, y1: b.y + 3 };
     let hit = solid(Math.floor(b.x / TILE), Math.floor(b.y / TILE)) || b.dist > 230;
-    for (const g of ghouls) if (!g.dead && overlap(box, bodyBox(g))) { hurtGhoul(g, 1, b.face, 70); hit = true; break; }
+    for (const g of ghouls) if (!g.dead && overlap(box, bodyBox(g))) { hurtGhoul(g, 1, b.face, 120, -30); hitstop = Math.max(hitstop, 0.03); shake = Math.max(shake, 2); impact(b.x, b.y, b.face, 0.7, '#9ccfff'); hit = true; break; }
     if (hit) { b.dead = true; b.anim.play('pop', false, true); spark(b.x, b.y, 6, '#9ccfff', 60, 0.2); }
   }
   for (let i = bolts.length - 1; i >= 0; i--) if (bolts[i].dead && bolts[i].anim.done) bolts.splice(i, 1);
@@ -535,7 +565,7 @@ function drawBG() {
   sky.addColorStop(0, '#0d0b16'); sky.addColorStop(0.55, '#1d1a2c'); sky.addColorStop(1, '#2a2436');
   ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
   // 달
-  const mx = 360 - cam.x * 0.03, my = 58;
+  const mx = W * 0.78 - cam.x * 0.03, my = Math.round(H * 0.2);
   const glow = ctx.createRadialGradient(mx, my, 6, mx, my, 70);
   glow.addColorStop(0, 'rgba(200,196,220,0.22)'); glow.addColorStop(1, 'rgba(200,196,220,0)');
   ctx.fillStyle = glow; ctx.fillRect(mx - 70, my - 70, 140, 140);
@@ -545,9 +575,9 @@ function drawBG() {
   BG.forEach((l, i) => {
     const ox = -((cam.x * l.f) % l.img.width), oy = -cam.y * l.f * 0.5;
     ctx.drawImage(l.img, Math.round(ox), Math.round(oy)); ctx.drawImage(l.img, Math.round(ox + l.img.width), Math.round(oy));
-    if (i === 0) { ctx.globalAlpha = 0.9; ctx.drawImage(TOWER, Math.round(140 - cam.x * 0.08), Math.round(118 - cam.y * 0.04), 24, 56); ctx.globalAlpha = 1; }
+    if (i === 0) { ctx.globalAlpha = 0.9; ctx.drawImage(TOWER, Math.round(W * 0.3 - cam.x * 0.08), Math.round(H * 0.36 - cam.y * 0.04), 18, 42); ctx.globalAlpha = 1; }
     // 층마다 안개
-    const fog = ctx.createLinearGradient(0, 150 + i * 25, 0, H);
+    const fog = ctx.createLinearGradient(0, H * 0.55 + i * 18, 0, H);
     fog.addColorStop(0, 'rgba(60,54,78,0)'); fog.addColorStop(1, `rgba(60,54,78,${0.18 + i * 0.05})`);
     ctx.fillStyle = fog; ctx.fillRect(0, 0, W, H);
   });
@@ -591,9 +621,21 @@ function drawFX(dt) {
       const a = new Anim('hero'); a.play('dash'); a.frame = p.frame; a.draw(p.x - cam.x, p.y - cam.y, p.face < 0, 1); ctx.restore();
       continue;
     }
+    if (p.flash) {
+      const k = p.life / p.max, x = Math.round(p.x - cam.x), y = Math.round(p.y - cam.y), L = Math.round((6 + 10 * (1 - k)) * p.power);
+      ctx.fillStyle = p.col; ctx.globalAlpha = Math.min(1, k * 1.6);
+      ctx.fillRect(x - L, y, L * 2 + 1, 1); ctx.fillRect(x, y - Math.round(L * 0.7), 1, Math.round(L * 1.4) + 1);   // 십자
+      for (let d = 1; d < L * 0.5; d++) { ctx.fillRect(x + d, y - d, 1, 1); ctx.fillRect(x - d, y + d, 1, 1); }      // 대각
+      if (k > 0.5) ctx.fillRect(x - 1, y - 1, 3, 3);
+      // 베인 줄: 칼 지나간 방향으로 길게
+      ctx.globalAlpha = k; ctx.fillStyle = '#ffffff';
+      for (let d = -14 * p.power; d < 14 * p.power; d++) ctx.fillRect(Math.round(x + d), Math.round(y - d * 0.35 * p.dir), 1, 1);
+      ctx.globalAlpha = 1; continue;
+    }
     p.x += p.vx * dt; p.y += p.vy * dt; if (p.g) p.vy += p.g * dt;
+    if (p.g && solid(Math.floor(p.x / TILE), Math.floor(p.y / TILE))) { p.vy *= -0.3; p.vx *= 0.5; p.y -= 1; }
     ctx.globalAlpha = Math.min(1, p.life / p.max * 1.5); ctx.fillStyle = p.col;
-    ctx.fillRect(Math.round(p.x - cam.x), Math.round(p.y - cam.y), 1, 1); ctx.globalAlpha = 1;
+    const z = p.sz || 1; ctx.fillRect(Math.round(p.x - cam.x), Math.round(p.y - cam.y), z, z); ctx.globalAlpha = 1;
   }
 }
 function drawAsh(t) {
@@ -654,7 +696,7 @@ function frame(now) {
   drawBG();
   drawDecor();
   drawTiles();
-  for (const g of ghouls) g.anim.draw(g.x - cam.x, g.y - cam.y, g.face < 0, g.dead && g.gone > 0 ? Math.max(0, 1 - g.gone / 1.2) : 1);
+  for (const g of ghouls) g.anim.draw(g.x - cam.x, g.y - cam.y, g.face < 0, g.dead && g.gone > 0 ? Math.max(0, 1 - g.gone / 1.2) : 1, g.flashT > 0);
   if (!(P.inv > 0 && P.state !== 'hurt' && P.state !== 'dead' && Math.floor(clock * 16) % 2)) P.anim.draw(P.x - cam.x, P.y - cam.y, P.face < 0);
   for (const b of bolts) b.anim.draw(b.x - cam.x + 2 * b.face, b.y - cam.y + 24, b.face < 0);
   drawGoal(clock);

@@ -66,7 +66,7 @@ head 16 18
 arm_down 25 30
 
 anim attack1 12
-frame 100
+frame 50
 cape 18 28
 arm_back 21 31 back
 leg_stand 21 35 back
@@ -76,7 +76,7 @@ mantle_lean 19 29
 sword_nw 11 12
 arm_raise 21 22
 head 18 20
-frame 45
+frame 50
 cape_run 10 28
 arm_back 25 31 back
 leg_back 19 35 back
@@ -87,7 +87,7 @@ head 22 20
 smear1 15 13
 sword_e 33 30
 arm_extend 29 31
-frame 90
+frame 70
 cape_run2 10 27
 arm_back 25 31 back
 leg_back 19 35 back
@@ -98,7 +98,7 @@ head 22 20
 smear1f 32 13
 sword_se 32 33
 arm_low 29 30
-frame 120
+frame 90
 cape2 21 29
 arm_back 24 31 back
 leg_back 19 35 back
@@ -110,7 +110,7 @@ sword_se 31 33
 arm_low 28 30
 
 anim attack2 12
-frame 90
+frame 45
 cape2 20 30
 arm_back 23 32 back
 leg_tuck 19 37 back
@@ -120,7 +120,7 @@ mantle_lean 21 30
 head 20 21
 sword_sw 11 35
 arm_low_back 21 32
-frame 45
+frame 50
 cape_run 11 27
 arm_back 26 30 back
 leg_back 19 35 back
@@ -131,7 +131,7 @@ head 23 19
 smear2 31 15
 sword_ne 33 13
 arm_high_fwd 30 23
-frame 90
+frame 70
 cape_run2 11 26
 arm_back 26 30 back
 leg_back 19 35 back
@@ -142,7 +142,7 @@ sword_n 28 9
 arm_up 29 19
 head 23 19
 smear2f 26 9
-frame 110
+frame 90
 cape 22 27
 arm_back 25 30 back
 leg_back 19 35 back
@@ -154,7 +154,7 @@ arm_up 28 19
 head 22 19
 
 anim attack3 12
-frame 130
+frame 70
 cape 18 29
 arm_back 21 32 back
 leg_tuck 19 37 back
@@ -164,7 +164,7 @@ mantle_lean 19 30
 sword_nw 14 11
 arm_up 24 21
 head 18 21
-frame 40
+frame 45
 cape_run 12 29
 arm_back 27 32 back
 leg_back 19 35 back
@@ -175,7 +175,7 @@ head 24 21
 smear3 21 10
 sword_se 34 34
 arm_low 31 31
-frame 110
+frame 90
 cape_run2 12 28
 arm_back 27 32 back
 leg_back 19 35 back
@@ -186,7 +186,7 @@ head 24 21
 smear3f 39 12
 sword_se 34 34
 arm_low 31 31
-frame 160
+frame 130
 cape2 23 30
 arm_back 26 32 back
 leg_back 19 35 back
@@ -540,7 +540,7 @@ staff_v 27 18
 arm_fwd 25 31
 
 anim air_attack 12
-frame 80
+frame 40
 cape_up 13 17
 arm_back 20 31 back
 leg_tuck 18 34 back
@@ -550,7 +550,7 @@ mantle_fly2 11 27
 sword_nw 11 12
 arm_raise 21 22
 head 16 18
-frame 40
+frame 45
 cape_run 4 26
 arm_back 20 31 back
 leg_tuck 18 34 back
@@ -561,7 +561,7 @@ head 16 18
 smear1 15 13
 sword_e 29 30
 arm_extend 25 31
-frame 80
+frame 60
 cape_run2 4 25
 arm_back 20 31 back
 leg_tuck 18 34 back
@@ -572,7 +572,7 @@ head 16 18
 smear1f 32 13
 sword_se 28 33
 arm_low 25 30
-frame 100
+frame 80
 cape_up 13 17
 arm_back 20 31 back
 leg_tuck 18 34 back
